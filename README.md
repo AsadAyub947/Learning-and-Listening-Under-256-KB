@@ -1,7 +1,7 @@
 # AI624 Track B, Group 17: Teach-a-Gesture (B1) and Cascaded Keyword Spotting (B3)
 
 Arduino Nano 33 BLE Sense Rev 1 (Cortex-M4F at 64 MHz, 256 KB SRAM, 1 MB flash).
-Group 17: Asad Ayub, Mukhammad Khasnen, Abdulala Taha. AI624 AI on Edge Devices, Fall 2026.
+Group 17: Asad Ayub, Mukhammad Khasnen, Abdulala Taha
 
 - **B1, Teach-a-Gesture:** the board learns 6 new motion gestures from 5 examples each, by itself, and still recognises the 14 it knew.
 - **B3, Cascaded keyword spotting:** say "Marvin", then *left, right, up, down, go, stop, on* or *off*. The board listens all the time and moves a robot in a 2D simulator on the laptop.
@@ -21,13 +21,12 @@ The final report is in [`report/report.pdf`](report/report.pdf). The week-by-wee
 | B3 CPU duty cycle on the board | 474 % (cannot run always-on) | **10.7–17.2 % (USB), 16.2–26.0 % (BLE on)**, no audio lost |
 | B3 20-minute noisy stream (50 commands) | – | **15 correct, 1–2 false** |
 
-Labels used everywhere: **DEVICE** = measured on the Nano, **HOST** = same INT8 model on a computer, **EMULATED** = the real sketch on an emulated Cortex-M4, **ESTIMATE** = calculated.
 
 ## Repository structure
 
 ```
 .
-├── README.md                     this file
+├── README.md                     
 ├── PROGRESS.md                   Week 1 → 3 progress and the improvement lineage
 ├── .gitignore
 ├── report/
@@ -103,15 +102,3 @@ Keep only **one** TensorFlow Lite library in `Arduino/libraries` at a time: `Har
 4. Say "Marvin", then the command straight after it, and wait about 2 s before the next one.
 
 Full instructions are in `B3_keyword_spotting/final_demo/README.md`.
-
-## Reproduce the host results
-
-- **B1:** run `B1_Teach_a_Gesture_final.ipynb` top to bottom with the 6DMG MATLAB export. The output folder `b1_outputs/` holds every table and figure in the report. Results are not cached, so re-running repeats QAT and the replay sweeps, and the final choice can move between tied options.
-- **B3:** run the setup cells of `B3_Week3.ipynb` first (sections 3.8 and 3.14 set the folder paths for the scripts), then the scripts in `src/` in their numbered order. `MANIFEST.csv` gives the original path of every file.
-
-## Known limits
-
-- Live accuracy of the B3 demo is not scored, because the spoken words were not recorded.
-- B1 was checked end to end on the board for one visitor (J3: 0.605 on the board, 0.662 on the host).
-- The B3 per-operator profile (CMSIS-NN vs reference kernels) was not measured.
-- Power is not measured; the duty cycle is the proxy.
