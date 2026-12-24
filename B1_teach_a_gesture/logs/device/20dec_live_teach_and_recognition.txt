@@ -1,0 +1,31 @@
+# DEVICE log, final B1 firmware, live teaching with the Nano IMU and live recognition over 20 classes, 20 Dec 2026.
+# Serial output copied unchanged. The gestures actually performed were not written down, so recognition lines show behaviour, not scored accuracy.
+B1 teach-a-gesture ready (type help)
+M info board_revision=1 model="narrow 8/16/32" split=1 latent_B=256 trainable_params=2884 replay_cap=573 replay_size=573 known_classes=14 tflm=1 model_B=8952 fs_hz=60 seg_delay_ms=300.0 gyro_bias_dps=1.67,1.49,0.89 built="Dec 20 2026 16:43:19"
+M mem static_ram_B=245592 heap_arena_B=3752 heap_used_B=3704 main_stack_size_B=32768 main_stack_peak_B=712 params_B=12528 grads_B=11536 momentum_B=11536 activations_B=8272 replay_B=147421 teach_B=1280 segmenter_B=3892 learning_total_B=192573 arena_B=3072 arena_used_B=2500 sram_used_total_B=249344 peak_sram_training_B=193285
+calib: keep the board still for 2 s
+M calib n=236 gyro_bias_dps=1.653,1.437,1.613
+M mem static_ram_B=245592 heap_arena_B=3752 heap_used_B=3704 main_stack_size_B=32768 main_stack_peak_B=856 params_B=12528 grads_B=11536 momentum_B=11536 activations_B=8272 replay_B=147421 teach_B=1280 segmenter_B=3892 learning_total_B=192573 arena_B=3072 arena_used_B=2500 sram_used_total_B=249344 peak_sram_training_B=193429
+M spot n=40 spotcheck_agreement=0.950 float_agreement=0.925 invoke_ms=4.386 float_infer_ms=5.746
+teach: perform CIR_HOR_CLK 5 times
+teach: 1/5 (len 259)
+teach: 2/5 (len 44)
+teach: 3/5 (len 127)
+teach: 4/5 (len 118)
+teach: 5/5 (len 125)
+teach: training ...
+M teach label=14 name=CIR_HOR_CLK steps=30 batch=20 train_ms=6067.6 train_step_ms=202.25 step_ms_max=210.72 loss_first=1.4925 loss_last=1.0039 capture_s=12.32 teach_time_s_per_gesture=18.38 buffer=573 known_classes=15
+M buffer c0=40 c1=40 c2=40 c3=40 c4=40 c5=40 c6=41 c7=41 c8=41 c9=41 c10=41 c11=41 c12=41 c13=41 c14=5
+teach: perform CIR_HOR_CCLK 5 times
+teach: 1/5 (len 185)
+teach: 2/5 (len 136)
+# ... (gestures 15-18 taught; lines not captured) ...
+M teach label=19 name=TWIST_CCLK steps=30 batch=20 train_ms=5195.4 train_step_ms=173.18 step_ms_max=178.48 loss_first=2.3899 loss_last=0.3768 capture_s=13.99 teach_time_s_per_gesture=19.19 buffer=573 known_classes=20
+M buffer c0=38 c1=38 c2=38 c3=39 c4=39 c5=39 c6=39 c7=39 c8=39 c9=39 c10=39 c11=39 c12=39 c13=39 c14=5 c15=5 c16=5 c17=5 c18=5 c19=5
+G 14 CIR_HOR_CLK conf=0.91 len=149 seg_delay_ms=300.0 preprocess_ms=1.181 infer_ms=5.903 end_to_label_ms=307.1
+G 15 CIR_HOR_CCLK conf=0.73 len=143 seg_delay_ms=300.0 preprocess_ms=1.206 infer_ms=5.874 end_to_label_ms=307.1
+G 16 CIR_VER_CLK conf=0.86 len=151 seg_delay_ms=300.0 preprocess_ms=1.177 infer_ms=5.898 end_to_label_ms=307.1
+G 16 CIR_VER_CLK conf=0.47 len=159 seg_delay_ms=300.0 preprocess_ms=1.206 infer_ms=5.869 end_to_label_ms=307.1
+G 17 CIR_VER_CCLK conf=0.46 len=176 seg_delay_ms=300.0 preprocess_ms=1.177 infer_ms=5.901 end_to_label_ms=307.1
+G 2 SWIPE_UP conf=0.87 len=102 seg_delay_ms=300.0 preprocess_ms=1.181 infer_ms=5.891 end_to_label_ms=307.1
+G 19 TWIST_CCLK conf=0.67 len=144 seg_delay_ms=300.0 preprocess_ms=1.179 infer_ms=5.903 end_to_label_ms=307.1

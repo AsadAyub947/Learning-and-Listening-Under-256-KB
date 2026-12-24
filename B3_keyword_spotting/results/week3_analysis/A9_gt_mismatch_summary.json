@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "file": "sww_data_dir",
+      "sha16": "88fac49666d13f85",
+      "channels": 1,
+      "bursts_0_100": 7,
+      "gt_0_100": 8,
+      "gt_with_burst": 1,
+      "bursts_in_gt": 1,
+      "burst_durations": [
+        0.66,
+        0.77,
+        0.37,
+        0.91,
+        0.4,
+        0.55,
+        0.46
+      ]
+    },
+    {
+      "file": "sd_card",
+      "sha16": "acb95161fce395ab",
+      "channels": 2,
+      "bursts_0_100": 8,
+      "gt_0_100": 8,
+      "gt_with_burst": 8,
+      "bursts_in_gt": 8,
+      "burst_durations": [
+        0.66,
+        0.77,
+        0.37,
+        0.91,
+        0.4,
+        0.55,
+        0.46,
+        0.7
+      ]
+    }
+  ],
+  "n_bursts": 7,
+  "wake_hits": 4,
+  "cmd_hits": 7
+}

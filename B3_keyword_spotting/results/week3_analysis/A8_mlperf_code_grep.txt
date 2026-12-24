@@ -1,0 +1,43 @@
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav_def.py:5:Flags = util.parse_command("build_long_wav_def")
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav_def.py:7:long_wav_len_sec = 20*60.0 # 20 minutes
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav_def.py:44:insertion_secs *= (.475*long_wav_len_sec)/insertion_secs[-1] 
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav_def.py:66:long_wav_config = {
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav_def.py:69:    "length_sec":long_wav_len_sec,
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav_def.py:74:pretty_json_str = pprint.pformat(long_wav_config, compact=True).replace("'",'"')
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav_def.py:76:with open('long_wav_spec.json', 'w') as fpo:
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav_def.py:78:    # json.dump(long_wav_config, fpo, indent=4)
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/str_ww_util.py:322:    # ../../runner/sww_data_dir/sww_long_test.json
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/str_ww_util.py:326:        default="../../runner/sww_data_dir/sww_long_test.json",
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/str_ww_util.py:368:def add_long_wav_args(parser):
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/str_ww_util.py:370:        '--long_wav_name',
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/str_ww_util.py:372:        default="long_wav.wav",
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/str_ww_util.py:377:        default="long_wav_spec.json",
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/str_ww_util.py:396:    if main_program == "build_long_wav":
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/str_ww_util.py:397:        add_long_wav_args(parser)
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:8:Flags = util.parse_command("build_long_wav")
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:15:wav_filename = Flags.long_wav_name
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:16:specgram_filename = Flags.long_wav_name.rsplit('.',1)[0]  # all but extension
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:18:window_filename = Flags.long_wav_name.rsplit('.',1)[0]  # all but extension
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:34:long_wav_len_sec = wav_spec['length_sec']
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:51:long_wav = np.zeros(int(long_wav_len_sec*samp_freq), dtype=np.float32)
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:58:    long_wav[int(t_start*samp_freq):int(t_stop*samp_freq)] += tmp_wav
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:60:ww_present = np.zeros(long_wav.shape)
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:70:    assert index+len(ww_wav) < len(long_wav)
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:72:    long_wav[index:index+len(ww_wav)] += ampl*ww_wav
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:82:# data_config_long['desired_samples']= len(long_wav)
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:88:long_wav = long_wav / np.max(np.abs(long_wav)) # scale into [-1.0, +1.0] range
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:91:long_wav_int16 = (long_wav*(2**15)).astype(np.int16)
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:92:wavfile.write(wav_filename, 16000, np.stack((long_wav_int16, long_wav_int16), axis=1))
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:95:long_spec = feature_extractor_long(long_wav_int16/2**15).numpy()
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:96:print(f"Long waveform shape = {long_wav.shape}, spectrogram shape = {long_spec.shape}")
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/build_long_wav.py:102:    "detection_windows": ww_windows, 
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/evaluate.py:35:    ww_windows = stream_test_config[0]['detection_windows']
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/evaluate.py:82:    long_wav = None
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/evaluate.py:84:        wav_sampling_freq, long_wav = wavfile.read(wav_file)
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/evaluate.py:87:        if len(long_wav.shape) > 1: # stereo (or higher multi-channel) wav
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/evaluate.py:88:            long_wav = long_wav[:,0] # just take 1st channel
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/evaluate.py:90:        long_wav = long_wav / 2**15 # scale into [-1.0, +1.0] range
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/evaluate.py:91:        t = np.arange(len(long_wav))/samp_freq
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/evaluate.py:95:        long_spec = feature_extractor(long_wav).numpy()
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/evaluate.py:98:    if long_wav is not None:
+/content/mlperf_tiny/benchmark/training/streaming_wakeword/evaluate.py:99:        print(f"Long waveform shape = {long_wav.shape}. ")

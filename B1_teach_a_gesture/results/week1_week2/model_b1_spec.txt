@@ -1,0 +1,20 @@
+B1 baseline spec (v2: Conv2D form, no EXPAND_DIMS, batch fixed to 1, static reshape)
+model array: g_model_b1 / g_model_b1_len  (model_b1.h, 17288 B)
+input: (1, 64, 1, 6) int8   scale=0.06916964054107666  zero_point=-18   (flat order = 64 samples x 6 channels)
+channels: ax ay az gx gy gz  (accel in g, gyro in rad/s)
+NANO CONVERSION: subtract gyro bias (~1.70, 1.26, 2.48 deg/s), then multiply gyro by pi/180 = 0.0174533
+length: segmented gesture linearly resampled to 64 samples
+normalize before quantizing: x = (raw - mean) / std, then q = round(x / scale + zero_point), clip to [-128, 127]
+mean: [0.16203369062910197, 0.9168612673079374, 0.27392754155946264, -0.11167649594901634, 0.12611287673856167, -0.04915655013185279]
+std:  [0.7070974605235226, 0.6431403415877006, 0.7188256639707482, 3.5740055874666123, 2.5968817410856695, 0.9714938231296704]
+classes: index i = 6DMG gesture g00..g13 (straight-line gestures)
+ops to register (MicroMutableOpResolver<4>): ['AVERAGE_POOL_2D', 'CONV_2D', 'FULLY_CONNECTED', 'SOFTMAX']
+host accuracy on visitors (base): FP32 0.8716, INT8 0.8614 (reference kernels)
+split: train ['M2', 'W1', 'T2', 'D1', 'C1', 'R2', 'J2', 'Y1', 'C2', 'M3', 'J5', 'B1'] | val ['U1', 'S1'] | visitors ['J3', 'Y3', 'J1', 'S2', 'M1', 'B2', 'T1']
+activation peak (int8 in+out): 1024 B
+conv2d                 out=(32, 1, 16)  params=496  MACs=15360  act_int8=512 B
+conv2d_1               out=(16, 1, 32)  params=2592  MACs=40960  act_int8=512 B
+conv2d_2               out=(8, 1, 64)  params=6208  MACs=49152  act_int8=512 B
+average_pooling2d      out=(1, 1, 64)  params=0  MACs=0  act_int8=64 B
+reshape                out=(64,)  params=0  MACs=0  act_int8=64 B
+dense                  out=(14,)  params=910  MACs=896  act_int8=14 B

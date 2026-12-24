@@ -1,0 +1,8 @@
+Stage,Time_ms,Status
+Feature extraction,0.0,Placeholder
+Energy gate,0.05,Estimate
+Wake model,0.03,Estimate
+Command model,0.44249999999999995,Estimate
+Normal path,0.08,Estimated
+Command path,0.49249999999999994,Estimated
+Worst-hop budget,250.0,Requirement

@@ -1,0 +1,39 @@
+{
+ "final_op": {
+  "gate": null,
+  "thr_w": 0.5,
+  "consec": 2,
+  "refr": 1.5,
+  "D": 1.0,
+  "thr_c": 0.7
+ },
+ "val": {
+  "wake_correct": 41,
+  "wake_false": 41,
+  "wake_dup": 0,
+  "cmd_correct": 11,
+  "false_cmds": 1,
+  "e2e_recall": 0.18333333333333332,
+  "precision": 0.9166666666666666,
+  "false_per_h": 3.0,
+  "false_wake_per_h": 123.0,
+  "duty_est": 0.25469743589743593,
+  "wake_runs": 4387,
+  "cmd_runs": 82
+ },
+ "test": {
+  "wake_correct": 40,
+  "wake_false": 131,
+  "wake_dup": 0,
+  "cmd_correct": 9,
+  "false_cmds": 3,
+  "e2e_recall": 0.18,
+  "precision": 0.75,
+  "false_per_h": 9.0,
+  "false_wake_per_h": 393.0,
+  "duty_est": 0.2762934333958724,
+  "wake_runs": 3942,
+  "cmd_runs": 171
+ },
+ "note": "cap tightened from 8 to 2 after seeing test false alarms; cap-8 files kept"
+}

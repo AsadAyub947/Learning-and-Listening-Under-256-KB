@@ -1,0 +1,7 @@
+variant,<= 1000 FP/h,<= 300 FP/h,<= 100 FP/h,<= 30 FP/h
+V0 wake model (reset frontend),50% @thr 0.65 (972/h),18% @thr 0.99 (273/h),none,none
+V1 wake model (continuous frontend),60% @thr 0.05 (495/h),48% @thr 0.2 (276/h),32% @thr 0.75 (78/h),12% @thr 0.97 (15/h)
+V2 11-class DS-CNN64 P(marvin),84% @thr 0.85 (993/h),none,none,none
+V3 11-class P(marvin) & argmax==marvin,84% @thr 0.85 (993/h),none,none,none
+"V4 wake model, 3-window mean",52% @thr 0.35 (996/h),26% @thr 0.8 (285/h),6% @thr 0.95 (96/h),2% @thr 0.995 (12/h)
+"V5 11-class P(marvin), 2-window mean",86% @thr 0.6 (975/h),56% @thr 0.98 (297/h),none,none

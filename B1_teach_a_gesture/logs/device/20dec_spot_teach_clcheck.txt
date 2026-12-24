@@ -1,0 +1,41 @@
+# DEVICE log, Arduino Nano 33 BLE Sense Rev 1, final B1 firmware (b1_teach, tflm=1), 20 Dec 2026.
+# Serial output copied unchanged. Part 1: memory, calibration, spot-check, one live teach. Part 2: host clcheck (visitor J3 streamed over serial).
+M mem static_ram_B=245592 heap_arena_B=3752 heap_used_B=3704 main_stack_size_B=32768 main_stack_peak_B=856 params_B=12528 grads_B=11536 momentum_B=11536 activations_B=8272 replay_B=147421 teach_B=1280 segmenter_B=3892 learning_total_B=192573 arena_B=3072 arena_used_B=2500 sram_used_total_B=249344 peak_sram_training_B=193429
+calib: keep the board still for 2 s
+M calib n=236 gyro_bias_dps=1.659,1.479,0.924
+E unknown command: ;spot
+M spot n=40 spotcheck_agreement=0.950 float_agreement=0.925 invoke_ms=4.388 float_infer_ms=5.746
+teach: perform CIR_HOR_CLK 5 times
+teach: 1/5 (len 52)
+teach: 2/5 (len 147)
+teach: 3/5 (len 122)
+teach: 4/5 (len 127)
+teach: 5/5 (len 132)
+teach: training ...
+M teach label=14 name=CIR_HOR_CLK steps=30 batch=20 train_ms=6023.6 train_step_ms=200.79 step_ms_max=210.51 loss_first=1.7120 loss_last=0.9588 capture_s=16.35 teach_time_s_per_gesture=22.37 buffer=573 known_classes=15
+M buffer c0=40 c1=40 c2=40 c3=40 c4=40 c5=40 c6=41 c7=41 c8=41 c9=41 c10=41 c11=41 c12=41 c13=41 c14=5
+M mem static_ram_B=245592 heap_arena_B=3752 heap_used_B=3704 main_stack_size_B=32768 main_stack_peak_B=1488 params_B=12528 grads_B=11536 momentum_B=11536 activations_B=8272 replay_B=147421 teach_B=1280 segmenter_B=3892 learning_total_B=192573 arena_B=3072 arena_used_B=2500 sram_used_total_B=249344 peak_sram_training_B=194061
+
+PS C:\Users\hp\Desktop\B1_hardware\B1_hardware\host> python b1_host.py clcheck --port COM5
+  < M reset known_classes=14
+  < M teach label=14 name=CIR_HOR_CLK steps=30 batch=20 train_ms=5991.7 train_step_ms=199.72 step_ms_max=205.29 loss_first=0.6724 loss_last=1.4363 buffer=573 known_classes=15
+  < M buffer c0=40 c1=40 c2=40 c3=40 c4=40 c5=40 c6=41 c7=41 c8=41 c9=41 c10=41 c11=41 c12=41 c13=41 c14=5
+  < M teach label=15 name=CIR_HOR_CCLK steps=30 batch=20 train_ms=5562.4 train_step_ms=185.41 step_ms_max=192.29 loss_first=1.6955 loss_last=0.4696 buffer=573 known_classes=16
+  < M buffer c0=40 c1=40 c2=40 c3=40 c4=40 c5=40 c6=40 c7=40 c8=40 c9=40 c10=40 c11=41 c12=41 c13=41 c14=5 c15=5
+  < M teach label=16 name=CIR_VER_CLK steps=30 batch=20 train_ms=5400.9 train_step_ms=180.03 step_ms_max=183.45 loss_first=0.8889 loss_last=0.2927 buffer=573 known_classes=17
+  < M buffer c0=39 c1=39 c2=40 c3=40 c4=40 c5=40 c6=40 c7=40 c8=40 c9=40 c10=40 c11=40 c12=40 c13=40 c14=5 c15=5 c16=5
+  < M teach label=17 name=CIR_VER_CCLK steps=30 batch=20 train_ms=5371.1 train_step_ms=179.04 step_ms_max=181.54 loss_first=0.8939 loss_last=0.4029 buffer=573 known_classes=18
+  < M buffer c0=39 c1=39 c2=39 c3=39 c4=39 c5=39 c6=39 c7=40 c8=40 c9=40 c10=40 c11=40 c12=40 c13=40 c14=5 c15=5 c16=5 c17=5
+  < M teach label=18 name=TWIST_CLK steps=30 batch=20 train_ms=5380.4 train_step_ms=179.35 step_ms_max=182.29 loss_first=1.3998 loss_last=0.2053 buffer=573 known_classes=19
+  < M buffer c0=39 c1=39 c2=39 c3=39 c4=39 c5=39 c6=39 c7=39 c8=39 c9=39 c10=39 c11=39 c12=40 c13=40 c14=5 c15=5 c16=5 c17=5 c18=5
+  < M teach label=19 name=TWIST_CCLK steps=30 batch=20 train_ms=5370.8 train_step_ms=179.03 step_ms_max=180.82 loss_first=1.3874 loss_last=0.3342 buffer=573 known_classes=20
+  < M buffer c0=38 c1=38 c2=38 c3=39 c4=39 c5=39 c6=39 c7=39 c8=39 c9=39 c10=39 c11=39 c12=39 c13=39 c14=5 c15=5 c16=5 c17=5 c18=5 c19=5
+  tested 0/1372
+  tested 200/1372
+  tested 400/1372
+  tested 600/1372
+  tested 800/1372
+  tested 1000/1372
+  tested 1200/1372
+
+visitor J3: device balanced 0.605 (old 0.826, taught 0.384, twist mirror 0.115) | notebook 0.662 (old 0.845, taught 0.478) | training 5.51 s per gesture | test streamed in 34 s

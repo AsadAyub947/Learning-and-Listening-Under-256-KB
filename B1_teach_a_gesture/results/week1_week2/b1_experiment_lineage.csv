@@ -1,0 +1,11 @@
+ID,configuration,change/protocol,result,decision/next
+B1-01,Wide 16/32/64 CNN baseline,Base 14 classes; host training,87.16% FP32 visitor acc,Reference model
+B1-02,Wide post-training INT8,Quantize baseline,86.0% visitor acc; 17.3 KB model,Keep; low quantization loss
+B1-03,No replay,Teach 6 new gestures; head-only/deeper; 1–30 epochs,Old accuracy falls to 0%; final balanced 8.3%; twist mirror ~50.4%,Negative control: replay needed
+B1-04,Raw INT8 replay,Full-network training; 112 replay samples,79.4±5.0% balanced; old 87.1%; taught 71.8%; mirror ~6.9%,Strong candidate
+B1-05,Wide Conv2 latent replay,Selective train; 171 replay samples,75.7±4.5% balanced; old 86.8%; taught 64.7%; mirror 12%,Compare cost/capacity with raw
+B1-06,"Replay split / random vs herding / 8,4,2 bit","Sweep under 196,580 B host budget",See b1_replay_summary.csv and plot,Choose measured best trade-off
+B1-07,Narrow CNN 8/16/32 FP32,"Reduce width, full base training","91.13% visitor accuracy; 2,934 params; 30,656 MACs",Promising compact baseline
+B1-08,Narrow PTQ INT8,Quantize narrow base model,"88.07% visitor accuracy; 9,176 B; 3.06 pp loss",Promising; board validation needed
+B1-09,Narrow full-training continual learning,Six gesture sequence; 5 examples/gesture; 192 KB host budget,See b1_narrow_full_CL_host.csv; this cell's outputs,Compare against wide selective under same protocol
+B1-10,Nano live teach loop,"Firmware capture, train, replay, recognize",Person A fills device metrics/template,Final device demonstration

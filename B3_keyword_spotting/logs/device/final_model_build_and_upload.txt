@@ -1,0 +1,37 @@
+# DEVICE, Arduino Nano 33 BLE, 22 December 2026. Arduino IDE build and upload lines of the final model, shared by the team.
+# Removed: names, message times, blank lines.
+
+## USB build (B3_USE_BLE 0)
+Sketch uses 344704 bytes (35%) of program storage space. Maximum is 983040 bytes.
+Global variables use 173656 bytes (66%) of dynamic memory, leaving 88488 bytes for local variables. Maximum is 262144 bytes.
+Device       : nRF52840-QIAA
+Version      : Arduino Bootloader (SAM-BA extended) 2.0 [Arduino:IKXYZ]
+Address      : 0x0
+Pages        : 256
+Page Size    : 4096 bytes
+Total Size   : 1024KB
+Planes       : 1
+Lock Regions : 0
+Locked       : none
+Security     : false
+Erase flash
+Done in 0.001 seconds
+Write 344712 bytes to flash (85 pages)
+
+## Bluetooth build (B3_USE_BLE 1)
+Low memory available, stability problems may occur.
+Sketch uses 584504 bytes (59%) of program storage space. Maximum is 983040 bytes.
+Global variables use 198784 bytes (75%) of dynamic memory, leaving 63360 bytes for local variables. Maximum is 262144 bytes.
+Device       : nRF52840-QIAA
+Version      : Arduino Bootloader (SAM-BA extended) 2.0 [Arduino:IKXYZ]
+Address      : 0x0
+Pages        : 256
+Page Size    : 4096 bytes
+Total Size   : 1024KB
+Planes       : 1
+Lock Regions : 0
+Locked       : none
+Security     : false
+Erase flash
+Done in 0.001 seconds
+Write 584512 bytes to flash (143 pages)

@@ -1,0 +1,21 @@
+# DEVICE log, Arduino Nano 33 BLE, final model (final_demo/1_final_model), December 2026. USB run. The log starts 31 s after boot, so it has no boot lines.
+# Copied unchanged from the serial output shared by the team. The spoken words were not recorded, so this log does not show accuracy.
+WAKE,t_s=31.25,p=0.996,hop_db=-26.4
+LAT,rejected,off,conf=0.477,wake_to_window_end_ms=1000,cmd_invoke_ms=93.8,link_ms=0.0,window_end_to_send_ms=102
+WAKE,t_s=34.25,p=0.898,hop_db=-25.3
+LAT,rejected,on,conf=0.520,wake_to_window_end_ms=1000,cmd_invoke_ms=93.5,link_ms=0.0,window_end_to_send_ms=110
+WAKE,t_s=37.00,p=0.625,hop_db=-26.0
+CMD,off,235,40472
+LAT,sent,off,conf=0.922,wake_to_window_end_ms=1000,cmd_invoke_ms=93.3,link_ms=0.0,window_end_to_send_ms=96
+STAT,t_s=41.0,hops=40,gate_open_pct=15.0,wake_runs=6,wakes=3,cmd_runs=3,cmds_sent=1,fe_ms_per_hop=26.65,wake_ms_avg=62.76,wake_ms_max=62.94,cmd_ms_avg=93.5,cmd_ms_max=93.8,worst_hop_ms=121.4,duty_pct=17.2,max_backlog_ms=110,resyncs=0,isr_overflows=0
+STAT,t_s=51.0,hops=40,gate_open_pct=0.0,wake_runs=0,wakes=0,cmd_runs=0,cmds_sent=0,fe_ms_per_hop=26.83,wake_ms_avg=0.00,wake_ms_max=0.00,cmd_ms_avg=0.0,cmd_ms_max=0.0,worst_hop_ms=28.5,duty_pct=10.7,max_backlog_ms=14,resyncs=0,isr_overflows=0
+WAKE,t_s=52.75,p=0.992,hop_db=-24.9
+LAT,rejected,unknown,conf=0.621,wake_to_window_end_ms=1000,cmd_invoke_ms=93.6,link_ms=0.0,window_end_to_send_ms=106
+WAKE,t_s=60.00,p=0.996,hop_db=-25.8
+LAT,rejected,unknown,conf=0.738,wake_to_window_end_ms=1000,cmd_invoke_ms=94.8,link_ms=0.0,window_end_to_send_ms=103
+STAT,t_s=61.0,hops=40,gate_open_pct=20.0,wake_runs=7,wakes=2,cmd_runs=2,cmds_sent=0,fe_ms_per_hop=26.54,wake_ms_avg=62.88,wake_ms_max=63.08,cmd_ms_avg=94.2,cmd_ms_max=94.8,worst_hop_ms=121.3,duty_pct=16.9,max_backlog_ms=106,resyncs=0,isr_overflows=0
+WAKE,t_s=65.00,p=0.605,hop_db=-17.3
+CMD,up,239,68474
+LAT,sent,up,conf=0.937,wake_to_window_end_ms=1000,cmd_invoke_ms=94.1,link_ms=0.0,window_end_to_send_ms=96
+STAT,t_s=71.0,hops=40,gate_open_pct=10.0,wake_runs=2,wakes=1,cmd_runs=1,cmds_sent=1,fe_ms_per_hop=26.59,wake_ms_avg=62.67,wake_ms_max=62.68,cmd_ms_avg=94.1,cmd_ms_max=94.1,worst_hop_ms=119.6,duty_pct=12.8,max_backlog_ms=96,resyncs=0,isr_overflows=0
+STAT,t_s=81.0,hops=40,gate_open_pct=0.0,wake_runs=0,wakes=0,cmd_runs=0,cmds_sent=0,fe_ms_per_hop=27.00,wake_ms_avg=0.00,wake_ms_max=0.00,cmd_ms_avg=0.0,cmd_ms_max=0.0,worst_hop_ms=28.3,duty_pct=10.8,max_backlog_ms=14,resyncs=0,isr_overflows=0

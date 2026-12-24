@@ -1,0 +1,24 @@
+{
+ "name": "model_b3_deployed",
+ "stage": 0,
+ "note": "Week-2 deployed DS-CNN64 s(2,4) PTQ; measured 443-446 ms on the Nano (DEVICE)",
+ "val_int8": 0.8758593596542918,
+ "test_int8": 0.8533215234720992,
+ "params": 22539,
+ "MACs_M": 5.312704,
+ "flash_KB": 47.203125,
+ "gzip_KB": 29.609375,
+ "peak_act_KB": 31.25,
+ "ops": [
+  "AVERAGE_POOL_2D",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "FULLY_CONNECTED",
+  "SOFTMAX"
+ ],
+ "nano_ms_ESTIMATE": 453.8840465656765,
+ "host_ms_HOST": 0.5670195000675449,
+ "sha256": "6682b12dc0c5",
+ "tflite": "model_b3.tflite",
+ "p_vs_model_b3": 1.0
+}

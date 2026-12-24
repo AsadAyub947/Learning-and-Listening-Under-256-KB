@@ -1,0 +1,119 @@
+# DEVICE log, Arduino Nano 33 BLE, 2026-12-20. Sketch b3_backup_model_b3 (Week 2 models), 140 s, b3_serial_logger.py.
+# The "STAT means" at the end count 10 s blocks without a wake or command as 0 ms. Real values per run: wake 62 ms, command 443-446 ms.
+# One window_end_to_send_ms value (4295404) is a counter overflow, not a real time.
+# Copied from the serial output shared by the team. Removed: computer paths, a phone number, blank lines.
+logging COM5 -> boot_check_serial_log.csv (Ctrl+C to stop)
+2.12 STAT,t_s=1471.0,hops=40,gate_open_pct=0.0,wake_runs=0,wakes=0,cmd_runs=0,cmds_sent=0,fe_ms_per_hop=27.05,wake_ms_avg=0.00,wake_ms_max=0.00,cmd_ms_avg=0.0,cmd_ms_max=0.0,worst_hop_ms=28.6,duty_pct=10.8,max_backlog_ms=14,resyncs=0,isr_overflows=0
+12.12 STAT,t_s=1481.0,hops=40,gate_open_pct=0.0,wake_runs=0,wakes=0,cmd_runs=0,cmds_sent=0,fe_ms_per_hop=26.99,wake_ms_avg=0.00,wake_ms_max=0.00,cmd_ms_avg=0.0,cmd_ms_max=0.0,worst_hop_ms=28.3,duty_pct=10.8,max_backlog_ms=14,resyncs=0,isr_overflows=0
+14.43 WAKE,t_s=1483.25,p=0.949,hop_db=-23.2
+15.81 LAT,rejected,unknown,conf=0.867,wake_to_window_end_ms=1000,cmd_invoke_ms=443.4,link_ms=0.0,window_end_to_send_ms=452
+22.18 STAT,t_s=1491.0,hops=40,gate_open_pct=15.0,wake_runs=3,wakes=1,cmd_runs=1,cmds_sent=0,fe_ms_per_hop=26.73,wake_ms_avg=61.93,wake_ms_max=62.13,cmd_ms_avg=443.4,cmd_ms_max=443.4,worst_hop_ms=471.0,duty_pct=17.0,max_backlog_ms=454,resyncs=0,isr_overflows=0
+22.43 WAKE,t_s=1491.25,p=0.949,hop_db=-22.7
+23.81 LAT,rejected,unknown,conf=0.824,wake_to_window_end_ms=1000,cmd_invoke_ms=445.0,link_ms=0.0,window_end_to_send_ms=453
+32.12 STAT,t_s=1501.0,hops=40,gate_open_pct=15.0,wake_runs=3,wakes=1,cmd_runs=1,cmds_sent=0,fe_ms_per_hop=26.95,wake_ms_avg=61.84,wake_ms_max=61.90,cmd_ms_avg=445.0,cmd_ms_max=445.0,worst_hop_ms=472.5,duty_pct=17.1,max_backlog_ms=454,resyncs=0,isr_overflows=0
+35.42 WAKE,t_s=1504.25,p=0.844,hop_db=-19.7
+36.81 CMD,right,254,1512578
+36.82 LAT,sent,right,conf=0.996,wake_to_window_end_ms=1000,cmd_invoke_ms=445.5,link_ms=0.0,window_end_to_send_ms=462
+39.42 WAKE,t_s=1508.25,p=0.871,hop_db=-24.1
+40.81 LAT,rejected,unknown,conf=0.684,wake_to_window_end_ms=1000,cmd_invoke_ms=444.8,link_ms=0.0,window_end_to_send_ms=461
+42.12 STAT,t_s=1511.0,hops=40,gate_open_pct=37.5,wake_runs=9,wakes=2,cmd_runs=2,cmds_sent=1,fe_ms_per_hop=26.66,wake_ms_avg=61.80,wake_ms_max=61.91,cmd_ms_avg=445.1,cmd_ms_max=445.5,worst_hop_ms=473.4,duty_pct=25.1,max_backlog_ms=462,resyncs=0,isr_overflows=0
+46.17 WAKE,t_s=1515.00,p=0.953,hop_db=-23.4
+47.55 CMD,left,246,1523313
+47.55 LAT,sent,left,conf=0.965,wake_to_window_end_ms=1000,cmd_invoke_ms=444.2,link_ms=0.0,window_end_to_send_ms=447
+52.11 STAT,t_s=1521.0,hops=40,gate_open_pct=27.5,wake_runs=9,wakes=1,cmd_runs=1,cmds_sent=1,fe_ms_per_hop=26.82,wake_ms_avg=61.88,wake_ms_max=62.16,cmd_ms_avg=444.2,cmd_ms_max=444.2,worst_hop_ms=470.4,duty_pct=20.7,max_backlog_ms=448,resyncs=0,isr_overflows=0
+53.68 WAKE,t_s=1522.50,p=0.973,hop_db=-23.1
+55.05 CMD,up,234,1530819
+55.06 LAT,sent,up,conf=0.918,wake_to_window_end_ms=1000,cmd_invoke_ms=445.6,link_ms=0.0,window_end_to_send_ms=4295404
+60.93 WAKE,t_s=1529.75,p=0.969,hop_db=-22.7
+62.30 LAT,rejected,unknown,conf=0.824,wake_to_window_end_ms=1000,cmd_invoke_ms=444.7,link_ms=0.0,window_end_to_send_ms=449
+62.34 STAT,t_s=1531.0,hops=40,gate_open_pct=22.5,wake_runs=7,wakes=2,cmd_runs=2,cmds_sent=1,fe_ms_per_hop=26.83,wake_ms_avg=61.90,wake_ms_max=62.14,cmd_ms_avg=445.2,cmd_ms_max=445.6,worst_hop_ms=472.3,duty_pct=24.0,max_backlog_ms=452,resyncs=0,isr_overflows=0
+68.43 WAKE,t_s=1537.25,p=0.965,hop_db=-21.6
+69.80 CMD,down,248,1545569
+69.81 LAT,sent,down,conf=0.973,wake_to_window_end_ms=1000,cmd_invoke_ms=443.3,link_ms=0.0,window_end_to_send_ms=452
+72.17 WAKE,t_s=1541.00,p=0.941,hop_db=-20.6
+72.18 STAT,t_s=1541.0,hops=40,gate_open_pct=20.0,wake_runs=7,wakes=2,cmd_runs=1,cmds_sent=1,fe_ms_per_hop=26.71,wake_ms_avg=61.82,wake_ms_max=61.89,cmd_ms_avg=443.3,cmd_ms_max=443.3,worst_hop_ms=471.3,duty_pct=19.4,max_backlog_ms=454,resyncs=0,isr_overflows=0
+73.55 CMD,stop,155,1549315
+73.55 LAT,sent,stop,conf=0.609,wake_to_window_end_ms=1000,cmd_invoke_ms=445.4,link_ms=0.0,window_end_to_send_ms=448
+78.93 WAKE,t_s=1547.75,p=0.812,hop_db=-16.0
+80.30 LAT,rejected,unknown,conf=0.941,wake_to_window_end_ms=1000,cmd_invoke_ms=444.6,link_ms=0.0,window_end_to_send_ms=449
+82.18 STAT,t_s=1551.0,hops=40,gate_open_pct=22.5,wake_runs=7,wakes=1,cmd_runs=2,cmds_sent=1,fe_ms_per_hop=26.90,wake_ms_avg=61.89,wake_ms_max=62.15,cmd_ms_avg=445.0,cmd_ms_max=445.4,worst_hop_ms=472.6,duty_pct=24.0,max_backlog_ms=450,resyncs=0,isr_overflows=0
+84.93 WAKE,t_s=1553.75,p=0.937,hop_db=-23.2
+86.30 LAT,rejected,unknown,conf=0.867,wake_to_window_end_ms=1000,cmd_invoke_ms=443.6,link_ms=0.0,window_end_to_send_ms=448
+92.12 STAT,t_s=1561.0,hops=40,gate_open_pct=12.5,wake_runs=4,wakes=1,cmd_runs=1,cmds_sent=0,fe_ms_per_hop=26.73,wake_ms_avg=61.79,wake_ms_max=61.89,cmd_ms_avg=443.6,cmd_ms_max=443.6,worst_hop_ms=471.3,duty_pct=17.6,max_backlog_ms=450,resyncs=0,isr_overflows=0
+94.93 WAKE,t_s=1563.75,p=0.812,hop_db=-15.0
+96.30 LAT,rejected,unknown,conf=0.801,wake_to_window_end_ms=1000,cmd_invoke_ms=444.8,link_ms=0.0,window_end_to_send_ms=449
+100.43 WAKE,t_s=1569.25,p=0.988,hop_db=-18.2
+101.80 CMD,go,254,1577571
+101.81 LAT,sent,go,conf=0.996,wake_to_window_end_ms=1000,cmd_invoke_ms=444.0,link_ms=0.0,window_end_to_send_ms=452
+102.11 STAT,t_s=1571.0,hops=40,gate_open_pct=17.5,wake_runs=5,wakes=2,cmd_runs=2,cmds_sent=1,fe_ms_per_hop=26.81,wake_ms_avg=61.91,wake_ms_max=62.12,cmd_ms_avg=444.4,cmd_ms_max=444.8,worst_hop_ms=472.7,duty_pct=22.7,max_backlog_ms=454,resyncs=0,isr_overflows=0
+112.11 STAT,t_s=1581.0,hops=40,gate_open_pct=2.5,wake_runs=1,wakes=0,cmd_runs=0,cmds_sent=0,fe_ms_per_hop=27.07,wake_ms_avg=61.87,wake_ms_max=61.87,cmd_ms_avg=0.0,cmd_ms_max=0.0,worst_hop_ms=90.8,duty_pct=11.4,max_backlog_ms=66,resyncs=0,isr_overflows=0
+117.92 WAKE,t_s=1586.75,p=0.969,hop_db=-22.2
+119.31 CMD,on,250,1595076
+119.31 LAT,sent,on,conf=0.980,wake_to_window_end_ms=1000,cmd_invoke_ms=444.1,link_ms=0.0,window_end_to_send_ms=456
+121.42 WAKE,t_s=1590.25,p=0.996,hop_db=-18.7
+122.11 STAT,t_s=1591.0,hops=40,gate_open_pct=10.0,wake_runs=4,wakes=2,cmd_runs=1,cmds_sent=1,fe_ms_per_hop=26.78,wake_ms_avg=61.84,wake_ms_max=61.87,cmd_ms_avg=444.1,cmd_ms_max=444.1,worst_hop_ms=472.1,duty_pct=17.6,max_backlog_ms=458,resyncs=0,isr_overflows=0
+122.81 LAT,rejected,off,conf=0.461,wake_to_window_end_ms=1000,cmd_invoke_ms=443.5,link_ms=0.0,window_end_to_send_ms=460
+125.92 WAKE,t_s=1594.75,p=0.992,hop_db=-22.1
+127.31 LAT,rejected,unknown,conf=0.824,wake_to_window_end_ms=1000,cmd_invoke_ms=445.5,link_ms=0.0,window_end_to_send_ms=458
+132.11 STAT,t_s=1601.0,hops=40,gate_open_pct=22.5,wake_runs=5,wakes=1,cmd_runs=2,cmds_sent=0,fe_ms_per_hop=26.73,wake_ms_avg=61.91,wake_ms_max=62.13,cmd_ms_avg=444.5,cmd_ms_max=445.5,worst_hop_ms=472.8,duty_pct=22.7,max_backlog_ms=462,resyncs=0,isr_overflows=0
+RUN: B3 cascade | port COM5 | 2026-12-20 04:33 | 53 lines
+--- events ---
+14.43 WAKE,t_s=1483.25,p=0.949,hop_db=-23.2
+15.81 LAT,rejected,unknown,conf=0.867,wake_to_window_end_ms=1000,cmd_invoke_ms=443.4,link_ms=0.0,window_end_to_send_ms=452
+22.43 WAKE,t_s=1491.25,p=0.949,hop_db=-22.7
+23.81 LAT,rejected,unknown,conf=0.824,wake_to_window_end_ms=1000,cmd_invoke_ms=445.0,link_ms=0.0,window_end_to_send_ms=453
+35.42 WAKE,t_s=1504.25,p=0.844,hop_db=-19.7
+36.81 CMD,right,254,1512578
+36.82 LAT,sent,right,conf=0.996,wake_to_window_end_ms=1000,cmd_invoke_ms=445.5,link_ms=0.0,window_end_to_send_ms=462
+39.42 WAKE,t_s=1508.25,p=0.871,hop_db=-24.1
+40.81 LAT,rejected,unknown,conf=0.684,wake_to_window_end_ms=1000,cmd_invoke_ms=444.8,link_ms=0.0,window_end_to_send_ms=461
+46.17 WAKE,t_s=1515.00,p=0.953,hop_db=-23.4
+47.55 CMD,left,246,1523313
+47.55 LAT,sent,left,conf=0.965,wake_to_window_end_ms=1000,cmd_invoke_ms=444.2,link_ms=0.0,window_end_to_send_ms=447
+53.68 WAKE,t_s=1522.50,p=0.973,hop_db=-23.1
+55.05 CMD,up,234,1530819
+55.06 LAT,sent,up,conf=0.918,wake_to_window_end_ms=1000,cmd_invoke_ms=445.6,link_ms=0.0,window_end_to_send_ms=4295404
+60.93 WAKE,t_s=1529.75,p=0.969,hop_db=-22.7
+62.30 LAT,rejected,unknown,conf=0.824,wake_to_window_end_ms=1000,cmd_invoke_ms=444.7,link_ms=0.0,window_end_to_send_ms=449
+68.43 WAKE,t_s=1537.25,p=0.965,hop_db=-21.6
+69.80 CMD,down,248,1545569
+69.81 LAT,sent,down,conf=0.973,wake_to_window_end_ms=1000,cmd_invoke_ms=443.3,link_ms=0.0,window_end_to_send_ms=452
+72.17 WAKE,t_s=1541.00,p=0.941,hop_db=-20.6
+73.55 CMD,stop,155,1549315
+73.55 LAT,sent,stop,conf=0.609,wake_to_window_end_ms=1000,cmd_invoke_ms=445.4,link_ms=0.0,window_end_to_send_ms=448
+78.93 WAKE,t_s=1547.75,p=0.812,hop_db=-16.0
+80.30 LAT,rejected,unknown,conf=0.941,wake_to_window_end_ms=1000,cmd_invoke_ms=444.6,link_ms=0.0,window_end_to_send_ms=449
+84.93 WAKE,t_s=1553.75,p=0.937,hop_db=-23.2
+86.30 LAT,rejected,unknown,conf=0.867,wake_to_window_end_ms=1000,cmd_invoke_ms=443.6,link_ms=0.0,window_end_to_send_ms=448
+94.93 WAKE,t_s=1563.75,p=0.812,hop_db=-15.0
+96.30 LAT,rejected,unknown,conf=0.801,wake_to_window_end_ms=1000,cmd_invoke_ms=444.8,link_ms=0.0,window_end_to_send_ms=449
+100.43 WAKE,t_s=1569.25,p=0.988,hop_db=-18.2
+101.80 CMD,go,254,1577571
+101.81 LAT,sent,go,conf=0.996,wake_to_window_end_ms=1000,cmd_invoke_ms=444.0,link_ms=0.0,window_end_to_send_ms=452
+117.92 WAKE,t_s=1586.75,p=0.969,hop_db=-22.2
+119.31 CMD,on,250,1595076
+119.31 LAT,sent,on,conf=0.980,wake_to_window_end_ms=1000,cmd_invoke_ms=444.1,link_ms=0.0,window_end_to_send_ms=456
+121.42 WAKE,t_s=1590.25,p=0.996,hop_db=-18.7
+122.81 LAT,rejected,off,conf=0.461,wake_to_window_end_ms=1000,cmd_invoke_ms=443.5,link_ms=0.0,window_end_to_send_ms=460
+125.92 WAKE,t_s=1594.75,p=0.992,hop_db=-22.1
+127.31 LAT,rejected,unknown,conf=0.824,wake_to_window_end_ms=1000,cmd_invoke_ms=445.5,link_ms=0.0,window_end_to_send_ms=458
+--- STAT means over the run (device-measured) ---
+t_s mean 1536.00 max 1601.00 n=14
+hops mean 40.00 max 40.00 n=14
+gate_open_pct mean 16.07 max 37.50 n=14
+wake_runs mean 4.57 max 9.00 n=14
+wakes mean 1.14 max 2.00 n=14
+cmd_runs mean 1.14 max 2.00 n=14
+cmds_sent mean 0.50 max 1.00 n=14
+fe_ms_per_hop mean 26.84 max 27.07 n=14
+wake_ms_avg mean 53.03 max 61.93 n=14
+wake_ms_max mean 53.15 max 62.16 n=14
+cmd_ms_avg mean 349.13 max 445.20 n=14
+cmd_ms_max mean 349.31 max 445.60 n=14
+worst_hop_ms mean 381.44 max 473.40 n=14
+duty_pct mean 18.64 max 25.10 n=14
+max_backlog_ms mean 363.71 max 462.00 n=14
+resyncs mean 0.00 max 0.00 n=14
+isr_overflows mean 0.00 max 0.00 n=14
+commands sent: 7 | wakes: 16
+saved boot_check_serial_log.csv and boot_check_summary.txt

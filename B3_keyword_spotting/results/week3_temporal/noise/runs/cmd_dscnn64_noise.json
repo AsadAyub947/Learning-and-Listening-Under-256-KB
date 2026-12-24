@@ -1,0 +1,28 @@
+{
+ "name": "cmd_dscnn64_noise",
+ "stage": 0,
+ "params": 22539,
+ "MACs_M": 5.312704,
+ "flash_KB": 44.6640625,
+ "gzip_KB": 29.4912109375,
+ "peak_act_KB": 31.25,
+ "ops": [
+  "AVERAGE_POOL_2D",
+  "CONV_2D",
+  "DEPTHWISE_CONV_2D",
+  "FULLY_CONNECTED",
+  "SOFTMAX"
+ ],
+ "nano_ms_ESTIMATE": 453.8840465656765,
+ "host_ms_HOST": 0.6153689996608591,
+ "sha256": "030c853bb03f",
+ "tflite": "cmd_dscnn64_noise_int8.tflite",
+ "val_int8": 0.7819681791396582,
+ "val_clean": 0.902966018463956,
+ "val_noisy": 0.6609703398153605,
+ "test_int8": 0.7700620017714792,
+ "test_clean": 0.8938883968113375,
+ "test_noisy": 0.646235606731621,
+ "p_clean_vs_dscnn64_noise": 1.0,
+ "p_noisy_vs_dscnn64_noise": 1.0
+}

@@ -1,0 +1,21 @@
+# DEVICE log, Arduino Nano 33 BLE, 2026-12-20. About 30 s of the sketch with wake DS-CNN16-noise + command DS-CNN64-noise. The log has no name in it: the sketch was recognised by its settings (a command at confidence 0.641 is rejected, and the gate is open on most hops).
+# Copied from the serial output shared by the team. Removed: computer paths, a phone number, blank lines.
+WAKE,t_s=388.50,p=0.996,hop_db=-47.1
+CMD,go,234,396779
+LAT,sent,go,conf=0.918,wake_to_window_end_ms=1000,cmd_invoke_ms=445.8,link_ms=0.0,window_end_to_send_ms=452
+STAT,t_s=391.0,hops=40,gate_open_pct=80.0,wake_runs=30,wakes=2,cmd_runs=2,cmds_sent=1,fe_ms_per_hop=27.02,wake_ms_avg=62.70,wake_ms_max=62.81,cmd_ms_avg=445.4,cmd_ms_max=445.8,worst_hop_ms=473.0,duty_pct=38.5,max_backlog_ms=452,resyncs=0,isr_overflows=0
+WAKE,t_s=392.00,p=0.988,hop_db=-40.3
+CMD,stop,247,400281
+LAT,sent,stop,conf=0.969,wake_to_window_end_ms=1000,cmd_invoke_ms=445.7,link_ms=0.0,window_end_to_send_ms=454
+WAKE,t_s=395.00,p=0.996,hop_db=-27.7
+LAT,rejected,left,conf=0.641,wake_to_window_end_ms=1000,cmd_invoke_ms=445.7,link_ms=0.0,window_end_to_send_ms=448
+WAKE,t_s=398.25,p=0.996,hop_db=-26.4
+CMD,right,205,406539
+LAT,sent,right,conf=0.805,wake_to_window_end_ms=1000,cmd_invoke_ms=445.3,link_ms=0.0,window_end_to_send_ms=462
+STAT,t_s=401.0,hops=40,gate_open_pct=70.0,wake_runs=25,wakes=3,cmd_runs=3,cmds_sent=2,fe_ms_per_hop=26.93,wake_ms_avg=62.72,wake_ms_max=62.98,cmd_ms_avg=445.6,cmd_ms_max=445.7,worst_hop_ms=473.1,duty_pct=39.8,max_backlog_ms=462,resyncs=0,isr_overflows=0
+WAKE,t_s=402.00,p=0.996,hop_db=-39.6
+CMD,off,206,410282
+LAT,sent,off,conf=0.809,wake_to_window_end_ms=1000,cmd_invoke_ms=446.0,link_ms=0.0,window_end_to_send_ms=454
+STAT,t_s=411.0,hops=40,gate_open_pct=90.0,wake_runs=35,wakes=1,cmd_runs=1,cmds_sent=1,fe_ms_per_hop=27.02,wake_ms_avg=62.76,wake_ms_max=62.99,cmd_ms_avg=446.0,cmd_ms_max=446.0,worst_hop_ms=472.4,duty_pct=37.2,max_backlog_ms=456,resyncs=0,isr_overflows=0
+WAKE,t_s=411.50,p=0.988,hop_db=-38.1
+LAT,rejected,unknown,conf=0.613,wake_to_window_end_ms=1000,cmd_invoke_ms=445.7,link_ms=0.0,window_end_to_send_ms=458

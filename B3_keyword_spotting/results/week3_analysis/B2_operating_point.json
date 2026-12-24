@@ -1,0 +1,48 @@
+{
+  "rule": "max end-to-end recall s.t. false commands <= 8 per 1200 s stream (24/h) and est. duty <= 100%; tie -> lower duty",
+  "operating_point": {
+    "frontend": "reset",
+    "gate_db": -35.0,
+    "thr_wake": 0.8,
+    "refractory_s": 2.5,
+    "policy": "once",
+    "delay_s": 1.25,
+    "thr_cmd": 0.9,
+    "wake_runs": 2243,
+    "cmd_runs": 161,
+    "wakes": 161,
+    "wake_correct": 21,
+    "wake_false": 140,
+    "wake_dup": 0,
+    "wake_recall": 0.42,
+    "cmds": 18,
+    "cmd_correct": 11,
+    "false_cmds": 7,
+    "wrong_label_after_true_wake": 1,
+    "false_cmds_after_575s": 6,
+    "missed": 39,
+    "e2e_recall": 0.22,
+    "e2e_precision": 0.6111111111111112,
+    "false_cmd_per_h": 21.0,
+    "false_wake_per_h": 420.0,
+    "gate_open_frac": 0.7254534083802376,
+    "duty_est": 0.23043181128992368,
+    "duty_inference_est": 0.11483181128992369
+  },
+  "config": {
+    "seed": 2026,
+    "gap_s": [
+      0.2,
+      0.6
+    ],
+    "word_trim": "10 ms frames, energy > 0.1*max, +50 ms pad",
+    "level": "command RMS = Marvin RMS (background-power-subtracted, 1 s pre-roll estimate)",
+    "clips": "test split only, 8 commands balanced, sampled without replacement",
+    "scoring": "S1: window [t-1,t] overlaps GT interval; one TP per event; later hits = duplicates",
+    "op_rule": "max end-to-end recall s.t. false commands <= 8 per 1200 s stream (24/h) and est. duty <= 100%; tie -> lower duty",
+    "t_feat_ms": "28.9 (device-measured, user-reported)",
+    "t_cmd_ms": "440 (device-measured, selected model)",
+    "t_wake_ms": "29.8 ESTIMATE = 0.360 M MAC / 12.07 M MAC/s (rate implied by 5.313 M MAC in 440 ms)",
+    "t_gate_ms": "0 (RMS of 4000 samples; not measured, assumed negligible)"
+  }
+}

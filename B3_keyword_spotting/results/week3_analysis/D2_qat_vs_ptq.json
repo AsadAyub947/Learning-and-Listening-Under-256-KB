@@ -1,0 +1,58 @@
+{
+  "QAT": {
+    "val_before": 0.19603221118450165,
+    "val_best": 0.8901984095573425,
+    "val_curve": [
+      0.8721272945404053,
+      0.866430938243866,
+      0.8797878623008728,
+      0.8782164454460144,
+      0.8799842596054077,
+      0.8870555758476257,
+      0.8901984095573425,
+      0.8668237924575806,
+      0.8770378828048706
+    ],
+    "train_s": 127.3,
+    "fakequant_test": 0.8696191310882568,
+    "int8_test": 0.8687333923826395,
+    "flash_bytes": 46744,
+    "file": "/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds64_s24_qat_int8.tflite",
+    "n_quant_wrapped_layers": 14
+  },
+  "FT+PTQ control": {
+    "val_before": 0.8811628222465515,
+    "val_best": 0.8866627216339111,
+    "val_curve": [
+      0.8766450881958008,
+      0.8681987524032593,
+      0.883716344833374,
+      0.8756629228591919,
+      0.8817521333694458,
+      0.8866627216339111,
+      0.885680615901947,
+      0.8642702698707581,
+      0.8793950080871582
+    ],
+    "train_s": 47.3,
+    "fp32_test": 0.8701505661010742,
+    "int8_test": 0.8662533215234721,
+    "flash_bytes": 45752,
+    "file": "/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds64_s24_ft_ptq_int8.tflite"
+  },
+  "config": {
+    "start": "dequantised FP32 copy of deployment/model_b3.tflite (BN folded)",
+    "epochs": 9,
+    "batch": 128,
+    "lr0": 0.0001,
+    "lr_schedule": "x0.5 every 3 epochs",
+    "seed": 42,
+    "train": "X_train_augmented",
+    "select": "best val_accuracy checkpoint",
+    "test": "X_test (5645 clips)",
+    "calib": "500 random X_aug clips seed 1",
+    "tf": "2.22.0",
+    "tf_keras": "2.22.0",
+    "tfmot": "0.8.1"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "folder": "b3_backup_model_b3",
+  "command_model": "model_b3 DS-CNN64 PTQ (deployed)",
+  "command_tflite": "deployment/model_b3.tflite",
+  "command_sha256": "6682b12dc0c565a8f35bc0aafa26fad5506437e078590e077d0cff207e1864f3",
+  "command_bytes": 48336,
+  "command_ops": [
+    "AVERAGE_POOL_2D",
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "FULLY_CONNECTED",
+    "SOFTMAX"
+  ],
+  "command_input_scale": 0.10196078568696976,
+  "command_input_zp": -128,
+  "wake_tflite": "deployment/week2_person_c/model_b3_wake.tflite",
+  "wake_sha256": "8e0a3bbcb81a9feb192f364a2d5f8c15c05a727a6c2e36962e684b46fbf0df06",
+  "wake_bytes": 10112,
+  "wake_ops": [
+    "AVERAGE_POOL_2D",
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "FULLY_CONNECTED",
+    "SOFTMAX"
+  ],
+  "wake_classes": [
+    "marvin",
+    "other",
+    "silence"
+  ],
+  "command_classes": [
+    "silence",
+    "unknown",
+    "marvin",
+    "left",
+    "right",
+    "up",
+    "down",
+    "go",
+    "stop",
+    "on",
+    "off"
+  ],
+  "operating_point": {
+    "gate_db": -35.0,
+    "thr_wake": 0.7,
+    "refractory_s": 2.5,
+    "delay_s": 1.0,
+    "thr_cmd": 0.5
+  },
+  "frontend": "TF micro frontend defaults: 30 ms / 20 ms, 40 ch, PCAN on, log scale 6; continuous state on device",
+  "feature_to_int8": "x = min(raw*10/256, 26); q = round(x/scale) + zero_point",
+  "built": "2026-12-19 20:59",
+  "status": "host-validated; NOT compiled or flashed by Person C"
+}

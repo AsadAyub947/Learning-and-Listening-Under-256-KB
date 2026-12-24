@@ -1,0 +1,9 @@
+batch,setting,trainable_params,weights+grad+momentum,saved activations,act-grad buffers,teach samples,total,largest_term,learning_budget_B,fits,left_for_replay_B,replay_raw_int8_samples
+1,head only,1300,15600,336,512,7680,24128,weights+grad+momentum,196580,True,172452,449
+1,conv3 + head,7508,90096,6736,4096,7680,108608,weights+grad+momentum,196580,True,87972,229
+1,conv2-3 + head,10100,121200,10832,4096,7680,143808,weights+grad+momentum,196580,True,52772,137
+1,full network,10596,127152,14416,4096,7680,153344,weights+grad+momentum,196580,True,43236,112
+5,head only,1300,15600,1680,2560,7680,27520,weights+grad+momentum,196580,True,169060,440
+5,conv3 + head,7508,90096,33680,20480,7680,151936,weights+grad+momentum,196580,True,44644,116
+5,conv2-3 + head,10100,121200,54160,20480,7680,203520,weights+grad+momentum,196580,False,-6940,0
+5,full network,10596,127152,72080,20480,7680,227392,weights+grad+momentum,196580,False,-30812,0

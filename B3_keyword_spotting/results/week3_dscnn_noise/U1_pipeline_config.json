@@ -1,0 +1,52 @@
+{
+  "frontend_defaults_used_in_training": {
+    "upper_band_limit": 7500.0,
+    "lower_band_limit": 125.0,
+    "smoothing_bits": 10,
+    "even_smoothing": 0.025,
+    "odd_smoothing": 0.06,
+    "min_signal_remaining": 0.05,
+    "enable_pcan": true,
+    "pcan_strength": 0.95,
+    "pcan_offset": 80.0,
+    "gain_bits": 21,
+    "enable_log": true,
+    "scale_shift": 6
+  },
+  "consistency_vs_s07": {
+    "max_dP_wake": 0.296875,
+    "max_dP_model_b3": 0.2578125,
+    "b2_reset_reproduced": [
+      11,
+      7
+    ]
+  },
+  "firmware_operating_point": {
+    "gate_db": -35.0,
+    "thr_wake": 0.7,
+    "refractory_s": 2.5,
+    "delay_s": 1.0,
+    "thr_cmd": 0.5
+  },
+  "rule": "max correct commands s.t. false commands <= 8 per 1200 s and est. duty <= 100%; ties -> fewer false, lower duty",
+  "quantisation_check": {
+    "input_scale": 0.10196078568696976,
+    "input_zero_point": -128,
+    "frac_int8_values_differing": 0.0849375,
+    "max_abs_wake_prob_diff": 0.15625,
+    "windows_compared": 1200,
+    "wake_decisions_flipped_at_0p8": 1
+  },
+  "golden_event": {
+    "t_wake": 10.25,
+    "p_wake": 0.90234375,
+    "kind": "wake_ok",
+    "event": 0.0,
+    "t_cmd_window_end": 11.25,
+    "cmd": "left",
+    "conf": 0.52734375,
+    "emitted": true,
+    "true_cmd": "left",
+    "correct": true
+  }
+}

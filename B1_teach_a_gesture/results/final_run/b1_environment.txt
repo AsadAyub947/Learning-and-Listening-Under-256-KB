@@ -1,0 +1,30 @@
+B1 Teach-a-Gesture: environment and settings
+generated: 2026-12-20T09:11:35
+[Host] Linux-6.6.159+-x86_64-with-glibc2.39 | Colab | CPU cores 2 | GPU none
+[Software] Python 3.13.18 | TensorFlow 2.22.0 | Keras 3.15.1 | NumPy 2.4.6 | SciPy 1.16.3 | pandas 2.2.3
+[Data] 6DMG (Zenodo 10471794) MATLAB export, 21 right-handed users; base g00-g13, taught g14-g19 in order
+[Split] train ['M2', 'W1', 'T2', 'D1', 'C1', 'R2', 'J2', 'Y1', 'C2', 'M3', 'J5', 'B1'] | val ['U1', 'S1'] | visitors ['J3', 'Y3', 'J1', 'S2', 'M1', 'B2', 'T1']
+[Preprocessing] linear resample to 64; z-score with train-user statistics; channels ax ay az (g), yaw pitch roll (rad/s)
+[Models] wide (16, 32, 64) (10206 params, 106880 MACs, 17736 B INT8) | narrow (8, 16, 32) (2934 params, 30912 MACs, 8952 B INT8, narrow QAT)
+[Training] Adam 1e-3, batch 32, seed 0, <=80 epochs, early stopping (val loss, patience 12); QAT fine-tune 20 epochs Adam 2e-4
+[Quantization] full-integer INT8, 300 calibration samples (seed 1), reference kernels on the host
+[Continual learning] 30 steps/gesture, 5 new + 15 replay, SGD lr 0.01 momentum 0.9; budget 196580 B; memory model batch 1
+[Final] narrow conv2-3 + head random 8-bit cap 573: balanced 0.7772 ± 0.0580
+[Artifacts md5]
+deploy/README.md c1dd60a667269633709c89aae65af38a
+deploy/b1_cl_spotcheck.npz 92510130625d75d44c8d7175a4e90ad3
+deploy/b1_preproc.h 2db6d313c99eda91862d2605faf38d19
+deploy/b1_replay_init_narrow.h 2fc02702a523f3cdce550e98a2d7c33d
+deploy/b1_replay_init_wide.h dc8eb177b781c9827371d183eb9715a3
+deploy/b1_spotcheck_hostpred_narrow.npy 7f0eda1ed9d8e08a4e3f219ff8ed436b
+deploy/b1_spotcheck_hostpred_wide.npy bd03590a80e564101059932457efbfc6
+deploy/b1_spotcheck_narrow.h 50c3c810e1204385b1b0a3e3e332248e
+deploy/b1_spotcheck_wide.h 8973717db5aa561a536484ebd206c70a
+deploy/b1_spotcheck_x_narrow.npy 5b4b690a789909df29386ed9260c9f5d
+deploy/b1_spotcheck_x_wide.npy 5b4b690a789909df29386ed9260c9f5d
+deploy/b1_weights_narrow.h c97849d3451769994c07d224f2421c65
+deploy/b1_weights_wide.h 54e69be0075aef993fb9d63e137e9e5d
+deploy/model_b1.h e5086a5a46095184cb28d487319aa1f5
+deploy/model_b1.tflite cdd6d5d854f693760ebf16bfd6d7851d
+deploy/model_b1_narrow.h a8d2998352fd6e27b052ae113653eb6d
+deploy/model_b1_narrow.tflite e07d7d0f0664fd84def94799524302d6

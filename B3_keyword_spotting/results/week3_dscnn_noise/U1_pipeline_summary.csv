@@ -1,0 +1,10 @@
+model,setting,frontend,gate,thr_w,refr,D,thr_c,t_cmd_ms,t_cmd_source,wake_runs,cmd_runs,wake_correct,wake_false,wake_dup,wake_recall,cmd_correct,false_cmds,e2e_recall,e2e_precision,false_cmd_per_h,duty_est,duty_inference_est
+model_b3 (deployed DS-CNN64 PTQ),B2 point (tuned on RESET frontend),cont,-35.0,0.8,2.5,1.25,0.9,440.0,measured on device,3274,35,13,22,0,0.26,3,0,0.06,1.0,0.0,0.20979653950385657,0.09419653950385658
+model_b3 (deployed DS-CNN64 PTQ),"firmware point (tuned on CONTINUOUS, common)",cont,-35.0,0.7,2.5,1.0,0.5,440.0,measured on device,3205,45,16,29,0,0.32,7,3,0.14,0.7,9.0,0.21175092766312278,0.09615092766312279
+model_b3 (deployed DS-CNN64 PTQ),own best on CONTINUOUS,cont,-35.0,0.7,2.5,1.0,0.5,440.0,measured on device,3205,45,16,29,0,0.32,7,3,0.14,0.7,9.0,0.21175092766312278,0.09615092766312279
+candidate_b3_5 (DS-CNN64 QAT),B2 point (tuned on RESET frontend),cont,-35.0,0.8,2.5,1.25,0.9,440.0,ESTIMATE: same graph and MACs,3274,35,13,22,0,0.26,4,0,0.08,1.0,0.0,0.20979653950385657,0.09419653950385658
+candidate_b3_5 (DS-CNN64 QAT),"firmware point (tuned on CONTINUOUS, common)",cont,-35.0,0.7,2.5,1.0,0.5,440.0,ESTIMATE: same graph and MACs,3205,45,16,29,0,0.32,7,6,0.14,0.5384615384615384,18.0,0.21175092766312278,0.09615092766312279
+candidate_b3_5 (DS-CNN64 QAT),own best on CONTINUOUS,cont,-35.0,0.7,1.5,1.0,0.5,440.0,ESTIMATE: same graph and MACs,3301,47,16,31,0,0.32,7,5,0.14,0.5833333333333334,15.0,0.2148702105482593,0.09927021054825931
+DS-CNN40 KD seed42,B2 point (tuned on RESET frontend),cont,-35.0,0.8,2.5,1.25,0.9,195.5,ESTIMATE: 2.36 M MAC / 12.07 M MAC/s,3274,35,13,22,0,0.26,2,0,0.04,1.0,0.0,0.20266082968521992,0.08706082968521993
+DS-CNN40 KD seed42,"firmware point (tuned on CONTINUOUS, common)",cont,-35.0,0.7,2.5,1.0,0.5,195.5,ESTIMATE: 2.36 M MAC / 12.07 M MAC/s,3205,45,16,29,0,0.32,5,1,0.1,0.8333333333333334,3.0,0.20257644361058993,0.08697644361058994
+DS-CNN40 KD seed42,own best on CONTINUOUS,cont,-35.0,0.5,2.5,1.25,0.5,195.5,ESTIMATE: 2.36 M MAC / 12.07 M MAC/s,3093,61,18,43,0,0.36,7,1,0.14,0.875,3.0,0.2024016677089848,0.0868016677089848

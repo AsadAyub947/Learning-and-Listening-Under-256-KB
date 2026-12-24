@@ -1,0 +1,13 @@
+stream,wake,cmd,wake_correct,wake_false,wake_dup,cmd_correct,false_cmds,e2e_recall,precision,false_per_h,false_wake_per_h,duty_est,wake_runs,cmd_runs
+val,wake old,model_b3,7,3,0,3,0,0.05,1.0,0.0,9.0,0.20522117990410674,3459,10
+test,wake old,model_b3,10,15,0,2,1,0.04,0.6666666666666666,3.0,45.0,0.20764336043360432,3335,25
+val,wake old,candidate_qat,7,3,0,2,1,0.03333333333333333,0.6666666666666666,3.0,9.0,0.20522117990410674,3459,10
+test,wake old,candidate_qat,10,15,0,2,2,0.04,0.5,6.0,45.0,0.20764336043360432,3335,25
+val,wake old,cmd DS-CNN64-noise,7,3,0,3,0,0.05,1.0,0.0,9.0,0.20522117990410674,3459,10
+test,wake old,cmd DS-CNN64-noise,10,15,0,4,5,0.08,0.4444444444444444,15.0,45.0,0.20764336043360432,3335,25
+val,wake DS-CNN16-noise,model_b3,29,5,0,3,1,0.05,0.75,3.0,15.0,0.21024965603502188,3307,34
+test,wake DS-CNN16-noise,model_b3,24,53,0,2,3,0.04,0.4,9.0,159.0,0.21822363977485928,2993,77
+val,wake DS-CNN16-noise,candidate_qat,29,5,0,2,2,0.03333333333333333,0.5,6.0,15.0,0.21024965603502188,3307,34
+test,wake DS-CNN16-noise,candidate_qat,24,53,0,3,3,0.06,0.5,9.0,159.0,0.21822363977485928,2993,77
+val,wake DS-CNN16-noise,cmd DS-CNN64-noise,29,5,0,9,2,0.15,0.8181818181818182,6.0,15.0,0.21024965603502188,3307,34
+test,wake DS-CNN16-noise,cmd DS-CNN64-noise,24,53,0,7,7,0.14,0.5,21.0,159.0,0.21822363977485928,2993,77

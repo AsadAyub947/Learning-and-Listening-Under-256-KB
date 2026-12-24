@@ -1,0 +1,13 @@
+step,model,file,flash_KB,params,MACs_M,test_acc,stream_TP_thr05,stream_FP_thr05,stream_TP_thr095avg3,stream_FP_thr095avg3,cmd_latency_ms,latency_source,duty_every_hop_pct,duty_every_hop_inference_only_pct
+B3-0,"plain CNN, original",models/b3_baseline_int8.tflite,84.72,76875,13.857,87.55,40,62,8,2,1147.5,ESTIMATE,470.6,459.0
+B3-0*,"plain CNN, re-export (""fixed"")",models/b3_baseline_int8_fixed.tflite,83.77,76875,13.857,87.55,40,62,8,2,1147.5,ESTIMATE,470.6,459.0
+B3-1,plain CNN + Week-2 data fixes,models/b3_baseline_int8_w2.tflite,84.72,76875,13.857,78.46,48,250,23,5,1147.5,ESTIMATE,470.6,459.0
+B3-3,"DS-CNN64 s(2,4) PTQ - SELECTED",deployment/model_b3.tflite,47.2,22539,5.313,85.33,46,415,28,83,440.0,measured,187.6,176.0
+B3-3 alt,"DS-CNN64 s(2,2) PTQ",deployment/week2_person_c/model_b3_ds64_s22.tflite,47.2,22539,10.625,81.2,42,352,18,13,879.9,ESTIMATE,363.5,352.0
+B3-3 alt,"DS-CNN32 s(2,2) PTQ",deployment/week2_person_c/model_b3_ds32_s22.tflite,24.7,7179,3.264,70.84,43,491,18,158,270.3,ESTIMATE,119.7,108.1
+B3-6 (wk3),DS-CNN32 KD from 82% teacher,week3/models/ds32_s24_distilled_int8.tflite,26.07,7179,1.632,78.67,30,59,5,0,135.2,ESTIMATE,65.6,54.1
+B3-5,DS-CNN64 genuine QAT (9 ep from deployed weights),/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds64_s24_qat_int8.tflite,45.65,22539,5.313,86.87,45,356,20,34,440.0,ESTIMATE,187.6,176.0
+B3-5 ctrl,"DS-CNN64 same fine-tune, PTQ",/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds64_s24_ft_ptq_int8.tflite,44.68,22539,5.313,86.63,44,325,23,18,440.0,ESTIMATE,187.6,176.0
+B3-6,DS-CNN40 KD from selected (seed 42),/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds40_s24_kd85_int8.tflite,30.98,10251,2.36,86.27,46,360,25,17,195.5,ESTIMATE,89.8,78.2
+B3-6 ctrl,DS-CNN40 no KD (seed 42),/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds40_s24_nokd_int8.tflite,30.98,10251,2.36,85.39,45,248,20,3,195.5,ESTIMATE,89.8,78.2
+B3-6,DS-CNN32 KD from selected,/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds32_s24_kd85_int8.tflite,26.08,7179,1.632,83.63,44,297,23,9,135.2,ESTIMATE,65.6,54.1

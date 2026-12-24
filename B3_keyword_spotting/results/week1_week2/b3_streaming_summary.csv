@@ -1,0 +1,14 @@
+Metric,Result
+INT8 isolated test accuracy,87.55%
+Streaming duration,1200 seconds
+Ground-truth events,50
+Streaming windows,4797
+Streaming true positives,11
+Streaming false negatives,39
+Streaming false positives,162
+Streaming recall,22%
+False positives per hour,486
+Negative audio duration,1167.91 seconds
+Negative-audio false activations/hour,499.35
+Smoothed recall (threshold 0.5),4%
+Smoothed false positives,67

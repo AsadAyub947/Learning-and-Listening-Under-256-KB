@@ -1,0 +1,6 @@
+candidate,width,method,params_keras,fp32_test,int8_test,flash_KB,file,val_best,epochs
+"Selected DS-CNN64 s(2,4) INT8 PTQ (deployed, week 2)",64,PTQ,24267,0.8595217006200178,0.8533215234720992,47.203125,/content/drive/MyDrive/AI624_TrackB_B3/deployment/model_b3.tflite,,
+"DS-CNN40 s(2,4) KD from selected (T=4, a=0.5) + INT8 PTQ",40,KD+PTQ,11331,0.8662533215234721,0.8627103631532329,30.9765625,/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds40_s24_kd85_int8.tflite,0.8795914358672167,30.0
+"DS-CNN32 s(2,4) KD from selected (T=4, a=0.5) + INT8 PTQ",32,KD+PTQ,8043,0.832949512843224,0.8363153232949513,26.078125,/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds32_s24_kd85_int8.tflite,0.8560204282066392,30.0
+"DS-CNN40 s(2,4) no KD (control) + INT8 PTQ",40,PTQ,11331,0.8593445527015058,0.853852967227635,30.9765625,/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds40_s24_nokd_int8.tflite,0.8795914358672167,27.0
+Week-3 DS-CNN32 KD from 82% teacher (T=3) + INT8 PTQ,32,KD+PTQ,8043,,0.7867139061116032,26.0703125,/content/drive/MyDrive/AI624_TrackB_B3/week3/models/ds32_s24_distilled_int8.tflite,,

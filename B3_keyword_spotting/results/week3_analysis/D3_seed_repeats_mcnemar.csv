@@ -1,0 +1,7 @@
+tag,width,kd,seed,val_best,int8_test,flash_KB,file,student_right_sel_wrong,student_wrong_sel_right,mcnemar_exact_p
+ds40_s24_kd85_seed1,40,True,1,0.8552347279512866,0.8356067316209035,30.9765625,/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds40_s24_kd85_seed1_int8.tflite,230,330,2.7419349514495186e-05
+ds40_s24_nokd_seed1,40,False,1,0.8607346297387547,0.8223206377325066,31.09375,/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds40_s24_nokd_seed1_int8.tflite,292,467,2.2490591640673665e-10
+ds40_s24_kd85_seed2,40,True,2,0.8707523079945001,0.8396811337466785,31.09375,/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds40_s24_kd85_seed2_int8.tflite,275,352,0.002377766509990092
+ds40_s24_nokd_seed2,40,False,2,0.8619131801217835,0.8370239149689991,31.109375,/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds40_s24_nokd_seed2_int8.tflite,312,404,0.0006615530511629442
+ds40_s24_kd85,40,True,42,,0.8627103631532329,30.9765625,/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds40_s24_kd85_int8.tflite,298,245,0.02555550519487795
+ds40_s24_nokd,40,False,42,,0.853852967227635,30.9765625,/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds40_s24_nokd_int8.tflite,383,380,0.942285987944809

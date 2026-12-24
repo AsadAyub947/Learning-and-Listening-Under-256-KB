@@ -1,0 +1,3 @@
+candidate,at,t_cmd_ms,t_cmd_source,wake_runs,cmd_runs,wakes,wake_correct,wake_false,wake_dup,wake_recall,cmds,cmd_correct,false_cmds,wrong_label_after_true_wake,false_cmds_after_575s,missed,e2e_recall,e2e_precision,false_cmd_per_h,false_wake_per_h,gate_open_frac,duty_est,duty_inference_est
+DS-CNN64 QAT (from deployed weights),selected-model operating point,440.0,same graph as selected (MACs identical),2243,161,161,21,140,0,0.42,13,11,2,0,2,39,0.22,0.8461538461538461,6.0,420.0,0.7254534083802376,0.23043181128992368,0.11483181128992369
+DS-CNN64 FT+PTQ control,selected-model operating point,440.0,same graph as selected (MACs identical),2243,161,161,21,140,0,0.42,21,10,11,0,11,40,0.2,0.47619047619047616,33.0,420.0,0.7254534083802376,0.23043181128992368,0.11483181128992369

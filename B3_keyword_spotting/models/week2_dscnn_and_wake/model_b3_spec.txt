@@ -1,0 +1,54 @@
+B3 PERSON C - SELECTED DEPLOYMENT MODEL
+
+Model:
+Architecture: DS-CNN
+Configuration: width=64, first_stride=(2,4), 4 depthwise-separable blocks
+Model file: model_b3.tflite
+Model size: 47.2 KB
+Parameters: 24267
+Test accuracy: 85.33% (full test set)
+Spot-check accuracy: 84/100 (100 samples from X_test)
+
+Input:
+Shape: [1, 49, 40, 1]
+Dtype: int8
+Scale: 0.10196078568696976
+Zero point: -128
+
+Output:
+Shape: [1, 11]
+Dtype: int8
+Scale: 0.00390625
+Zero point: -128
+
+Labels:
+0: silence
+1: unknown
+2: marvin
+3: left
+4: right
+5: up
+6: down
+7: go
+8: stop
+9: on
+10: off
+
+Frontend:
+Sample rate: 16000 Hz
+Window size: 30 ms
+Window step: 20 ms
+Channels: 40
+Feature shape: [49, 40, 1]
+Feature clipping: [0, 26]
+Feature scaling: 10.0 / 256.0
+
+Device measurements (previous Week 2 baseline):
+Command inference latency: 440 ms
+Tensor arena: 38.9 KB
+Hop duration: 250 ms
+
+Note:
+Spot-check accuracy is host-side, not Arduino validation.
+Tensor arena is not total firmware SRAM.
+QAT/distillation student was experimental and is not selected.

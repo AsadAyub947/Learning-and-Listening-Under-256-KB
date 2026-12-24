@@ -1,0 +1,6 @@
+model,path,host_median_ms,host_p90_ms,device_ms,device_source,note
+wake DS-CNN16,/content/drive/MyDrive/AI624_TrackB_B3/deployment/week2_person_c/model_b3_wake.tflite,0.08939200006352621,0.097549900328886,,,"host = Colab CPU, tflite Interpreter num_threads=1; NOT Arduino latency"
+model_b3 (deployed DS-CNN64 PTQ),/content/drive/MyDrive/AI624_TrackB_B3/deployment/model_b3.tflite,0.5376004996833217,0.5721207002352457,440.0,measured on device,"host = Colab CPU, tflite Interpreter num_threads=1; NOT Arduino latency"
+candidate_b3_5 (DS-CNN64 QAT),/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/deployment/candidate_b3_5/model_b3_candidate.tflite,0.5403514996942249,0.5777789003332146,440.0,ESTIMATE: same graph and MACs,"host = Colab CPU, tflite Interpreter num_threads=1; NOT Arduino latency"
+DS-CNN40 KD seed42,/content/drive/MyDrive/AI624_TrackB_B3/PersonC_Final/models/ds40_s24_kd85_int8.tflite,0.3184654997312464,0.5609085998912633,195.5,ESTIMATE: 2.36 M MAC / 12.07 M MAC/s,"host = Colab CPU, tflite Interpreter num_threads=1; NOT Arduino latency"
+micro frontend per 250 ms hop (TF op),,0.12137382500441163,,28.9,measured on device,"host = Colab CPU, tflite Interpreter num_threads=1; NOT Arduino latency"

@@ -1,0 +1,68 @@
+# DEVICE log, Arduino Nano 33 BLE, final model (final_demo/1_final_model), December 2026. Bluetooth switched on. link_ms times only the send call on the board, not the radio link or the reception.
+# Copied unchanged from the serial output shared by the team. The spoken words were not recorded, so this log does not show accuracy.
+# In the lines below, "wake v2" is the old name of the wake model DS-CNN16-noise.
+# B3 cascade | command model: wake v2 + TC-ResNet k5 pruned 75% noise-trained
+# gate_db=-35.0 thr_wake=0.50 refractory_s=1.50 delay_s=1.00 thr_cmd=0.80 wake_consec=1
+MODEL,wake,arena_used_bytes=10376,in_scale=0.101961,in_zp=-128,classes=3
+MODEL,cmd,arena_used_bytes=10740,in_scale=0.101961,in_zp=-128,classes=11
+TIMING,wake_invoke_ms=59.50,cmd_invoke_ms=89.65,cmd_model=wake v2 + TC-ResNet k5 pruned 75% noise-trained
+LATENCY_CHECK,cmd_invoke_ms=89.65,limit_ms=250,PASS
+SELFTEST,wake_model,max_abs_diff_int8=0,expect 0..2
+SELFTEST,cmd_model,max_abs_diff_int8=1,expect 0..2
+SELFTEST,frontend,frames=49/49,exact_values=1960/1960,max_abs_diff=0
+SELFTEST,end_to_end_wake,p_marvin_device=0.992,p_marvin_host=0.992
+# BLE advertising as B3-KWS (Nordic UART Service)
+# READY - say "Marvin", then a command (left/right/up/down/go/stop/on/off)
+WAKE,t_s=1.75,p=0.527,hop_db=-23.4
+LAT,rejected,unknown,conf=0.344,wake_to_window_end_ms=1000,cmd_invoke_ms=112.3,link_ms=0.0,window_end_to_send_ms=116
+WAKE,t_s=5.00,p=0.500,hop_db=-15.0
+CMD,up,224,8562
+LAT,sent,up,conf=0.879,wake_to_window_end_ms=1000,cmd_invoke_ms=165.7,link_ms=0.0,window_end_to_send_ms=173
+WAKE,t_s=7.50,p=0.996,hop_db=-22.9
+LAT,rejected,down,conf=0.465,wake_to_window_end_ms=1000,cmd_invoke_ms=142.1,link_ms=0.0,window_end_to_send_ms=154
+WAKE,t_s=10.75,p=0.996,hop_db=-24.1
+STAT,t_s=11.0,hops=41,gate_open_pct=24.4,wake_runs=9,wakes=4,cmd_runs=3,cmds_sent=1,fe_ms_per_hop=35.26,wake_ms_avg=82.12,wake_ms_max=115.58,cmd_ms_avg=140.0,cmd_ms_max=165.7,worst_hop_ms=214.9,duty_pct=26.0,max_backlog_ms=176,resyncs=0,isr_overflows=0
+LAT,rejected,left,conf=0.789,wake_to_window_end_ms=1000,cmd_invoke_ms=122.7,link_ms=0.0,window_end_to_send_ms=135
+WAKE,t_s=14.00,p=0.965,hop_db=-17.4
+CMD,right,252,17550
+LAT,sent,right,conf=0.988,wake_to_window_end_ms=1000,cmd_invoke_ms=148.0,link_ms=0.0,window_end_to_send_ms=161
+WAKE,t_s=16.50,p=0.605,hop_db=-20.1
+LAT,rejected,unknown,conf=0.406,wake_to_window_end_ms=1000,cmd_invoke_ms=178.6,link_ms=0.0,window_end_to_send_ms=190
+WAKE,t_s=20.00,p=0.906,hop_db=-16.6
+LAT,rejected,unknown,conf=0.531,wake_to_window_end_ms=1000,cmd_invoke_ms=154.3,link_ms=0.0,window_end_to_send_ms=167
+STAT,t_s=21.0,hops=40,gate_open_pct=22.5,wake_runs=7,wakes=3,cmd_runs=4,cmds_sent=1,fe_ms_per_hop=34.46,wake_ms_avg=83.20,wake_ms_max=111.43,cmd_ms_avg=150.9,cmd_ms_max=178.6,worst_hop_ms=219.1,duty_pct=25.6,max_backlog_ms=196,resyncs=0,isr_overflows=0
+WAKE,t_s=25.00,p=0.746,hop_db=-23.4
+LAT,rejected,go,conf=0.668,wake_to_window_end_ms=1000,cmd_invoke_ms=125.4,link_ms=0.0,window_end_to_send_ms=128
+WAKE,t_s=28.00,p=0.996,hop_db=-20.7
+CMD,stop,244,31570
+LAT,sent,stop,conf=0.957,wake_to_window_end_ms=1000,cmd_invoke_ms=172.9,link_ms=0.0,window_end_to_send_ms=181
+STAT,t_s=31.0,hops=40,gate_open_pct=25.0,wake_runs=7,wakes=2,cmd_runs=2,cmds_sent=1,fe_ms_per_hop=29.89,wake_ms_avg=77.16,wake_ms_max=101.38,cmd_ms_avg=149.1,cmd_ms_max=172.9,worst_hop_ms=203.8,duty_pct=20.3,max_backlog_ms=184,resyncs=0,isr_overflows=0
+WAKE,t_s=31.25,p=0.996,hop_db=-21.8
+CMD,down,246,34765
+LAT,sent,down,conf=0.965,wake_to_window_end_ms=1000,cmd_invoke_ms=118.1,link_ms=0.0,window_end_to_send_ms=126
+WAKE,t_s=34.00,p=0.742,hop_db=-20.2
+LAT,rejected,on,conf=0.582,wake_to_window_end_ms=1000,cmd_invoke_ms=114.1,link_ms=0.0,window_end_to_send_ms=122
+WAKE,t_s=37.50,p=0.934,hop_db=-25.4
+CMD,up,239,41051
+LAT,sent,up,conf=0.937,wake_to_window_end_ms=1000,cmd_invoke_ms=150.1,link_ms=0.0,window_end_to_send_ms=162
+STAT,t_s=41.0,hops=40,gate_open_pct=25.0,wake_runs=8,wakes=3,cmd_runs=3,cmds_sent=2,fe_ms_per_hop=31.16,wake_ms_avg=76.93,wake_ms_max=84.50,cmd_ms_avg=127.4,cmd_ms_max=150.1,worst_hop_ms=185.7,duty_pct=22.4,max_backlog_ms=172,resyncs=0,isr_overflows=0
+WAKE,t_s=42.50,p=0.910,hop_db=-18.0
+CMD,left,247,46027
+LAT,sent,left,conf=0.969,wake_to_window_end_ms=1000,cmd_invoke_ms=132.3,link_ms=0.0,window_end_to_send_ms=139
+WAKE,t_s=45.00,p=0.582,hop_db=-20.6
+CMD,right,234,48563
+LAT,sent,right,conf=0.918,wake_to_window_end_ms=1000,cmd_invoke_ms=171.4,link_ms=0.0,window_end_to_send_ms=174
+WAKE,t_s=48.50,p=0.996,hop_db=-20.2
+LAT,rejected,on,conf=0.613,wake_to_window_end_ms=1000,cmd_invoke_ms=98.3,link_ms=0.0,window_end_to_send_ms=104
+STAT,t_s=51.0,hops=40,gate_open_pct=15.0,wake_runs=5,wakes=3,cmd_runs=3,cmds_sent=2,fe_ms_per_hop=31.89,wake_ms_avg=90.78,wake_ms_max=101.43,cmd_ms_avg=134.0,cmd_ms_max=171.4,worst_hop_ms=202.4,duty_pct=21.3,max_backlog_ms=176,resyncs=0,isr_overflows=0
+WAKE,t_s=53.75,p=0.785,hop_db=-16.0
+CMD,off,238,57326
+LAT,sent,off,conf=0.934,wake_to_window_end_ms=1000,cmd_invoke_ms=182.5,link_ms=5.0,window_end_to_send_ms=192
+WAKE,t_s=56.75,p=0.734,hop_db=-21.1
+LAT,rejected,off,conf=0.703,wake_to_window_end_ms=1000,cmd_invoke_ms=182.4,link_ms=0.0,window_end_to_send_ms=195
+WAKE,t_s=60.25,p=0.973,hop_db=-19.8
+STAT,t_s=61.0,hops=40,gate_open_pct=25.0,wake_runs=9,wakes=3,cmd_runs=2,cmds_sent=1,fe_ms_per_hop=34.10,wake_ms_avg=78.35,wake_ms_max=96.49,cmd_ms_avg=182.4,cmd_ms_max=182.5,worst_hop_ms=230.5,duty_pct=24.4,max_backlog_ms=202,resyncs=0,isr_overflows=0
+LAT,rejected,off,conf=0.730,wake_to_window_end_ms=1000,cmd_invoke_ms=119.3,link_ms=0.0,window_end_to_send_ms=137
+WAKE,t_s=63.75,p=0.660,hop_db=-21.1
+LAT,rejected,on,conf=0.742,wake_to_window_end_ms=1000,cmd_invoke_ms=157.0,link_ms=0.0,window_end_to_send_ms=166
+STAT,t_s=71.0,hops=40,gate_open_pct=2.5,wake_runs=1,wakes=1,cmd_runs=2,cmds_sent=0,fe_ms_per_hop=31.89,wake_ms_avg=71.68,wake_ms_max=71.68,cmd_ms_avg=138.1,cmd_ms_max=157.0,worst_hop_ms=189.7,duty_pct=16.2,max_backlog_ms=162,resyncs=0,isr_overflows=0

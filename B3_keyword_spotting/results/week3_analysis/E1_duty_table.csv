@@ -1,0 +1,12 @@
+config,quantity,value,unit,source
+Old Week-2 notebook value,T_CMD = 5.31/12,0.4425,SECONDS (was labelled ms),"bug: 5.31 M MAC / 12 M MAC/s = 0.4425 s = 442.5 ms, matches device 440 ms"
+B3-0 command model every hop (user-reported),duty incl. features,474,% of 250 ms hop,reported baseline
+B3-0 command model every hop (user-reported),duty inference only,462,% of 250 ms hop,reported -> 1155 ms/invoke
+"B3-0 every hop, MAC model",duty incl. features,471,% of hop,ESTIMATE (13.857 M MAC) - cross-checks 474%
+B3-3 selected every hop,duty incl. features,187.6,% of hop,measured inputs (28.9 + 440 ms)
+B3-3 selected every hop,duty inference only,176.0,% of hop,measured input
+Wake-only idle (features + DS-CNN16 every hop),duty,23.5,% of hop,28.9 measured + 29.8 ESTIMATE
+Gated idle (gate closed: features only),duty,11.6,% of hop,measured input
+Hop containing one command invoke,busy time,468.9,ms per 250 ms hop,>250 ms: needs ring buffer (s08)
+"Cascade at chosen operating point (reset, gate -35.0, thr_w 0.8, once)",average duty over 1200 s stream,23.0,% of real time,"host sim, measured+estimated costs"
+same,average inference-only duty,11.5,% of real time,host sim

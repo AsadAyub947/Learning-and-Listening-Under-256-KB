@@ -1,0 +1,8 @@
+{
+  "t_feat_ms": 28.9,
+  "t_wake_ms_est": 29.81366459627329,
+  "t_cmd_ms": 440.0,
+  "listen_window_s": 1.5,
+  "once_delay_s": 1.25,
+  "note": "host posteriors + device-cost discrete-event model; not a device measurement"
+}

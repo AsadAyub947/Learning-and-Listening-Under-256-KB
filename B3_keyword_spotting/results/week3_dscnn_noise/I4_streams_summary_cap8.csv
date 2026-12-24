@@ -1,0 +1,7 @@
+wake,cmd,op_gate,op_thr_w,op_consec,op_refr,op_D,op_thr_c,val_correct,val_false,val_wake_ok,val_wake_false,test_correct,test_false,test_wake_ok,test_wake_false,test_precision,test_duty,test_oracle_correct,test_oracle_false
+wake old,model_b3,-35.0,0.9,1,2.5,0.75,0.5,3,0,7,3,2,1,10,15,0.6666666666666666,0.20764336043360432,7,2
+wake old,candidate_qat,-35.0,0.95,1,2.5,1.0,0.5,2,0,6,3,2,3,6,12,0.4,0.2059447988326037,7,2
+wake old,cmd DS-CNN64-noise,-45.0,0.6,1,2.5,1.0,0.5,6,2,19,8,11,4,18,36,0.7333333333333333,0.23115505524286012,12,5
+wake DS-CNN16-noise,model_b3,-35.0,0.7,1,2.5,1.0,0.5,7,3,39,22,7,3,38,93,0.7,0.22670494058786744,14,8
+wake DS-CNN16-noise,candidate_qat,-35.0,0.7,1,2.5,1.0,0.5,6,2,39,22,8,9,38,93,0.47058823529411764,0.22670494058786744,12,7
+wake DS-CNN16-noise,cmd DS-CNN64-noise,-35.0,0.5,1,2.0,1.0,0.5,14,5,47,71,15,14,46,151,0.5172413793103449,0.24582605795288723,19,7

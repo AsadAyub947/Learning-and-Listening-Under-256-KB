@@ -1,0 +1,201 @@
+candidate,event,cmd,segment,F0_clean,F1_oracle_any,F2_centred,F4_wake_detected,F3_onceD0.75,F3_onceD1.0,F3_onceD1.25,F3_onceD1.5
+B3-3 selected DS-CNN64 PTQ,0,left,none (words only),False,True,False,True,False,True,False,True
+B3-3 selected DS-CNN64 PTQ,1,stop,none (words only),True,False,False,False,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,2,on,none (words only),True,True,True,False,True,False,True,True
+B3-3 selected DS-CNN64 PTQ,3,on,none (words only),True,True,True,False,False,False,True,True
+B3-3 selected DS-CNN64 PTQ,4,down,none (words only),True,True,True,False,False,True,True,True
+B3-3 selected DS-CNN64 PTQ,5,up,none (words only),True,True,True,True,False,True,True,True
+B3-3 selected DS-CNN64 PTQ,6,go,none (words only),True,True,False,True,False,True,False,True
+B3-3 selected DS-CNN64 PTQ,7,on,none (words only),True,True,True,True,True,True,True,True
+B3-3 selected DS-CNN64 PTQ,8,go,speech babble x8 @0.05,True,True,True,False,True,False,True,True
+B3-3 selected DS-CNN64 PTQ,9,right,speech babble x8 @0.05,True,True,True,False,True,True,True,False
+B3-3 selected DS-CNN64 PTQ,10,stop,speech babble x8 @0.05,True,True,True,True,True,True,True,False
+B3-3 selected DS-CNN64 PTQ,11,on,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+B3-3 selected DS-CNN64 PTQ,12,left,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+B3-3 selected DS-CNN64 PTQ,13,down,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+B3-3 selected DS-CNN64 PTQ,14,right,speech babble x8 @0.05,True,True,True,True,True,True,True,True
+B3-3 selected DS-CNN64 PTQ,15,left,speech babble x8 @0.05,False,False,False,True,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,16,down,speech babble x8 @0.05,False,False,False,True,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,17,down,speech babble x8 @0.05,True,True,True,False,False,True,True,True
+B3-3 selected DS-CNN64 PTQ,18,right,speech babble x8 @0.05,True,True,True,False,True,True,True,True
+B3-3 selected DS-CNN64 PTQ,19,off,speech babble x8 @0.05,True,True,False,False,True,False,False,False
+B3-3 selected DS-CNN64 PTQ,20,up,speech babble x8 @0.05,False,False,False,True,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,21,down,speech babble x8 @0.05,True,True,False,True,False,True,False,False
+B3-3 selected DS-CNN64 PTQ,22,stop,speech babble x8 @0.05,True,True,True,True,True,True,True,False
+B3-3 selected DS-CNN64 PTQ,23,up,speech babble x8 @0.05,False,False,False,True,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,24,go,speech babble x8 @0.05,True,True,True,True,True,True,True,False
+B3-3 selected DS-CNN64 PTQ,25,left,speech babble x8 @0.05,True,True,True,False,False,True,True,True
+B3-3 selected DS-CNN64 PTQ,26,stop,classical music @0.5,True,True,True,False,False,False,True,True
+B3-3 selected DS-CNN64 PTQ,27,on,classical music @0.5,True,True,True,False,False,True,True,True
+B3-3 selected DS-CNN64 PTQ,28,right,classical music @0.5,True,False,False,False,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,29,down,classical music @0.5,False,False,False,False,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,30,left,classical music @0.5,True,False,False,False,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,31,right,classical music @0.5,True,True,True,True,False,True,True,True
+B3-3 selected DS-CNN64 PTQ,32,left,classical music @0.5,True,False,False,False,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,33,go,classical music @0.5,True,True,False,False,False,False,True,False
+B3-3 selected DS-CNN64 PTQ,34,stop,classical music @0.5,True,False,False,False,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,35,up,classical music @0.5,True,True,True,False,True,True,False,False
+B3-3 selected DS-CNN64 PTQ,36,off,classical music @0.5,False,True,False,False,False,True,False,False
+B3-3 selected DS-CNN64 PTQ,37,on,classical music @0.5,True,True,True,False,True,False,True,True
+B3-3 selected DS-CNN64 PTQ,38,off,classical music @0.5,True,True,False,True,False,True,False,False
+B3-3 selected DS-CNN64 PTQ,39,right,classical music @0.5,True,False,False,False,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,40,go,jamendo music @0.5,False,False,False,False,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,41,left,jamendo music @0.5,True,True,True,False,False,False,True,True
+B3-3 selected DS-CNN64 PTQ,42,off,jamendo music @0.5,True,True,True,False,False,True,True,True
+B3-3 selected DS-CNN64 PTQ,43,up,jamendo music @0.5,False,False,False,True,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,44,off,jamendo music @0.5,False,True,True,True,True,False,True,True
+B3-3 selected DS-CNN64 PTQ,45,stop,jamendo music @0.5,True,False,False,False,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,46,right,jamendo music @0.5,True,True,True,False,True,True,True,False
+B3-3 selected DS-CNN64 PTQ,47,off,jamendo music @0.5,True,False,False,False,False,False,False,False
+B3-3 selected DS-CNN64 PTQ,48,go,jamendo music @0.5,False,True,False,True,True,False,False,False
+B3-3 selected DS-CNN64 PTQ,49,up,jamendo music @0.5,False,False,False,False,False,False,False,False
+DS-CNN40 KD,0,left,none (words only),False,True,False,True,False,False,False,True
+DS-CNN40 KD,1,stop,none (words only),True,False,False,False,False,False,False,False
+DS-CNN40 KD,2,on,none (words only),True,True,True,False,True,True,True,True
+DS-CNN40 KD,3,on,none (words only),True,True,True,False,False,True,True,True
+DS-CNN40 KD,4,down,none (words only),True,True,True,False,False,True,True,True
+DS-CNN40 KD,5,up,none (words only),True,True,True,True,False,True,True,True
+DS-CNN40 KD,6,go,none (words only),True,True,True,True,False,True,True,True
+DS-CNN40 KD,7,on,none (words only),True,True,True,True,True,True,True,True
+DS-CNN40 KD,8,go,speech babble x8 @0.05,True,True,True,False,True,True,True,True
+DS-CNN40 KD,9,right,speech babble x8 @0.05,True,True,True,False,False,True,True,False
+DS-CNN40 KD,10,stop,speech babble x8 @0.05,True,True,True,True,True,True,True,False
+DS-CNN40 KD,11,on,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+DS-CNN40 KD,12,left,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+DS-CNN40 KD,13,down,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+DS-CNN40 KD,14,right,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+DS-CNN40 KD,15,left,speech babble x8 @0.05,False,False,False,True,False,False,False,False
+DS-CNN40 KD,16,down,speech babble x8 @0.05,False,False,False,True,False,False,False,False
+DS-CNN40 KD,17,down,speech babble x8 @0.05,True,True,True,False,False,True,True,True
+DS-CNN40 KD,18,right,speech babble x8 @0.05,True,True,False,False,True,False,True,False
+DS-CNN40 KD,19,off,speech babble x8 @0.05,True,False,False,False,False,False,False,False
+DS-CNN40 KD,20,up,speech babble x8 @0.05,True,True,True,True,False,True,False,False
+DS-CNN40 KD,21,down,speech babble x8 @0.05,True,True,False,True,False,True,False,False
+DS-CNN40 KD,22,stop,speech babble x8 @0.05,True,True,True,True,True,True,True,False
+DS-CNN40 KD,23,up,speech babble x8 @0.05,False,False,False,True,False,False,False,False
+DS-CNN40 KD,24,go,speech babble x8 @0.05,True,True,True,True,True,True,True,False
+DS-CNN40 KD,25,left,speech babble x8 @0.05,True,True,True,False,False,False,True,True
+DS-CNN40 KD,26,stop,classical music @0.5,True,True,False,False,False,True,False,False
+DS-CNN40 KD,27,on,classical music @0.5,True,True,True,False,False,True,True,True
+DS-CNN40 KD,28,right,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 KD,29,down,classical music @0.5,False,False,False,False,False,False,False,False
+DS-CNN40 KD,30,left,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 KD,31,right,classical music @0.5,True,True,True,True,False,True,True,True
+DS-CNN40 KD,32,left,classical music @0.5,True,True,True,False,False,False,True,False
+DS-CNN40 KD,33,go,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 KD,34,stop,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 KD,35,up,classical music @0.5,True,True,True,False,False,True,False,False
+DS-CNN40 KD,36,off,classical music @0.5,True,True,True,False,False,True,True,True
+DS-CNN40 KD,37,on,classical music @0.5,False,True,False,False,True,False,False,False
+DS-CNN40 KD,38,off,classical music @0.5,True,False,False,True,False,False,False,False
+DS-CNN40 KD,39,right,classical music @0.5,True,True,False,False,False,False,False,False
+DS-CNN40 KD,40,go,jamendo music @0.5,False,False,False,False,False,False,False,False
+DS-CNN40 KD,41,left,jamendo music @0.5,True,True,True,False,False,True,True,True
+DS-CNN40 KD,42,off,jamendo music @0.5,True,True,True,False,True,False,True,False
+DS-CNN40 KD,43,up,jamendo music @0.5,False,False,False,True,False,False,False,False
+DS-CNN40 KD,44,off,jamendo music @0.5,True,True,True,True,True,True,True,True
+DS-CNN40 KD,45,stop,jamendo music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 KD,46,right,jamendo music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 KD,47,off,jamendo music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 KD,48,go,jamendo music @0.5,True,True,False,True,True,False,False,False
+DS-CNN40 KD,49,up,jamendo music @0.5,False,False,False,False,False,False,False,False
+DS-CNN40 noKD,0,left,none (words only),True,True,True,True,True,True,True,True
+DS-CNN40 noKD,1,stop,none (words only),True,True,False,False,True,False,False,False
+DS-CNN40 noKD,2,on,none (words only),True,True,True,False,True,True,True,True
+DS-CNN40 noKD,3,on,none (words only),True,True,True,False,False,True,True,True
+DS-CNN40 noKD,4,down,none (words only),True,True,True,False,False,False,True,False
+DS-CNN40 noKD,5,up,none (words only),True,True,True,True,True,True,True,True
+DS-CNN40 noKD,6,go,none (words only),True,True,True,True,False,True,True,True
+DS-CNN40 noKD,7,on,none (words only),True,True,True,True,True,True,True,True
+DS-CNN40 noKD,8,go,speech babble x8 @0.05,False,True,True,False,True,True,True,True
+DS-CNN40 noKD,9,right,speech babble x8 @0.05,True,True,False,False,False,False,True,False
+DS-CNN40 noKD,10,stop,speech babble x8 @0.05,True,True,True,True,True,True,True,True
+DS-CNN40 noKD,11,on,speech babble x8 @0.05,False,True,True,True,False,True,True,True
+DS-CNN40 noKD,12,left,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+DS-CNN40 noKD,13,down,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+DS-CNN40 noKD,14,right,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+DS-CNN40 noKD,15,left,speech babble x8 @0.05,False,True,True,True,False,True,False,False
+DS-CNN40 noKD,16,down,speech babble x8 @0.05,False,False,False,True,False,False,False,False
+DS-CNN40 noKD,17,down,speech babble x8 @0.05,True,True,True,False,False,False,True,True
+DS-CNN40 noKD,18,right,speech babble x8 @0.05,True,True,False,False,True,False,True,False
+DS-CNN40 noKD,19,off,speech babble x8 @0.05,True,True,True,False,True,True,True,False
+DS-CNN40 noKD,20,up,speech babble x8 @0.05,True,True,False,True,False,False,True,False
+DS-CNN40 noKD,21,down,speech babble x8 @0.05,True,True,True,True,False,True,True,False
+DS-CNN40 noKD,22,stop,speech babble x8 @0.05,True,True,True,True,True,True,True,False
+DS-CNN40 noKD,23,up,speech babble x8 @0.05,False,True,False,True,False,True,False,False
+DS-CNN40 noKD,24,go,speech babble x8 @0.05,True,True,True,True,True,True,True,False
+DS-CNN40 noKD,25,left,speech babble x8 @0.05,True,True,True,False,False,True,True,True
+DS-CNN40 noKD,26,stop,classical music @0.5,True,True,True,False,False,True,True,True
+DS-CNN40 noKD,27,on,classical music @0.5,True,True,True,False,False,True,True,True
+DS-CNN40 noKD,28,right,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 noKD,29,down,classical music @0.5,False,True,False,False,True,False,False,False
+DS-CNN40 noKD,30,left,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 noKD,31,right,classical music @0.5,True,True,False,True,False,True,False,True
+DS-CNN40 noKD,32,left,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 noKD,33,go,classical music @0.5,False,True,True,False,False,True,False,False
+DS-CNN40 noKD,34,stop,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 noKD,35,up,classical music @0.5,True,True,False,False,True,False,True,False
+DS-CNN40 noKD,36,off,classical music @0.5,True,True,False,False,True,True,False,False
+DS-CNN40 noKD,37,on,classical music @0.5,False,True,False,False,True,False,False,True
+DS-CNN40 noKD,38,off,classical music @0.5,True,True,False,True,False,False,False,False
+DS-CNN40 noKD,39,right,classical music @0.5,True,True,False,False,False,False,False,False
+DS-CNN40 noKD,40,go,jamendo music @0.5,False,False,False,False,False,False,False,False
+DS-CNN40 noKD,41,left,jamendo music @0.5,True,True,True,False,False,True,True,True
+DS-CNN40 noKD,42,off,jamendo music @0.5,True,True,True,False,False,True,True,True
+DS-CNN40 noKD,43,up,jamendo music @0.5,True,True,False,True,False,False,False,False
+DS-CNN40 noKD,44,off,jamendo music @0.5,True,True,True,True,False,False,True,False
+DS-CNN40 noKD,45,stop,jamendo music @0.5,True,False,False,False,False,False,False,False
+DS-CNN40 noKD,46,right,jamendo music @0.5,True,True,False,False,True,False,False,False
+DS-CNN40 noKD,47,off,jamendo music @0.5,True,True,False,False,False,True,False,False
+DS-CNN40 noKD,48,go,jamendo music @0.5,True,True,True,True,True,False,True,True
+DS-CNN40 noKD,49,up,jamendo music @0.5,True,False,False,False,False,False,False,False
+DS-CNN32 KD,0,left,none (words only),False,True,True,True,True,True,True,True
+DS-CNN32 KD,1,stop,none (words only),True,False,False,False,False,False,False,False
+DS-CNN32 KD,2,on,none (words only),True,True,True,False,False,True,True,True
+DS-CNN32 KD,3,on,none (words only),True,True,True,False,False,True,True,True
+DS-CNN32 KD,4,down,none (words only),True,True,False,False,False,True,False,True
+DS-CNN32 KD,5,up,none (words only),True,True,True,True,False,True,True,True
+DS-CNN32 KD,6,go,none (words only),True,True,True,True,False,True,True,True
+DS-CNN32 KD,7,on,none (words only),True,True,True,True,True,True,True,True
+DS-CNN32 KD,8,go,speech babble x8 @0.05,True,True,True,False,True,True,True,True
+DS-CNN32 KD,9,right,speech babble x8 @0.05,True,True,True,False,False,True,True,False
+DS-CNN32 KD,10,stop,speech babble x8 @0.05,True,True,True,True,True,True,True,False
+DS-CNN32 KD,11,on,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+DS-CNN32 KD,12,left,speech babble x8 @0.05,True,True,False,True,False,True,False,True
+DS-CNN32 KD,13,down,speech babble x8 @0.05,True,True,True,True,False,True,True,True
+DS-CNN32 KD,14,right,speech babble x8 @0.05,True,True,True,True,True,True,True,False
+DS-CNN32 KD,15,left,speech babble x8 @0.05,False,False,False,True,False,False,False,False
+DS-CNN32 KD,16,down,speech babble x8 @0.05,False,False,False,True,False,False,False,False
+DS-CNN32 KD,17,down,speech babble x8 @0.05,True,True,True,False,False,True,True,True
+DS-CNN32 KD,18,right,speech babble x8 @0.05,True,True,False,False,False,False,True,False
+DS-CNN32 KD,19,off,speech babble x8 @0.05,True,True,True,False,True,False,True,True
+DS-CNN32 KD,20,up,speech babble x8 @0.05,True,True,True,True,False,True,True,False
+DS-CNN32 KD,21,down,speech babble x8 @0.05,True,True,False,True,False,True,False,False
+DS-CNN32 KD,22,stop,speech babble x8 @0.05,True,True,True,True,True,True,False,False
+DS-CNN32 KD,23,up,speech babble x8 @0.05,True,False,False,True,False,False,False,False
+DS-CNN32 KD,24,go,speech babble x8 @0.05,True,True,True,True,True,True,True,False
+DS-CNN32 KD,25,left,speech babble x8 @0.05,True,True,True,False,True,False,True,True
+DS-CNN32 KD,26,stop,classical music @0.5,True,True,False,False,False,True,False,False
+DS-CNN32 KD,27,on,classical music @0.5,True,True,True,False,False,True,True,True
+DS-CNN32 KD,28,right,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN32 KD,29,down,classical music @0.5,False,False,False,False,False,False,False,False
+DS-CNN32 KD,30,left,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN32 KD,31,right,classical music @0.5,True,True,True,True,False,True,True,True
+DS-CNN32 KD,32,left,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN32 KD,33,go,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN32 KD,34,stop,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN32 KD,35,up,classical music @0.5,True,False,False,False,False,False,False,False
+DS-CNN32 KD,36,off,classical music @0.5,True,True,False,False,False,True,False,True
+DS-CNN32 KD,37,on,classical music @0.5,False,True,False,False,True,False,False,True
+DS-CNN32 KD,38,off,classical music @0.5,True,False,False,True,False,False,False,False
+DS-CNN32 KD,39,right,classical music @0.5,True,True,False,False,False,False,False,False
+DS-CNN32 KD,40,go,jamendo music @0.5,False,False,False,False,False,False,False,False
+DS-CNN32 KD,41,left,jamendo music @0.5,True,True,True,False,False,False,True,True
+DS-CNN32 KD,42,off,jamendo music @0.5,True,True,True,False,False,False,True,True
+DS-CNN32 KD,43,up,jamendo music @0.5,False,False,False,True,False,False,False,False
+DS-CNN32 KD,44,off,jamendo music @0.5,True,True,True,True,True,False,True,True
+DS-CNN32 KD,45,stop,jamendo music @0.5,True,False,False,False,False,False,False,False
+DS-CNN32 KD,46,right,jamendo music @0.5,True,True,False,False,True,False,False,False
+DS-CNN32 KD,47,off,jamendo music @0.5,True,False,False,False,False,False,False,False
+DS-CNN32 KD,48,go,jamendo music @0.5,True,True,True,True,False,True,True,True
+DS-CNN32 KD,49,up,jamendo music @0.5,False,False,False,False,False,False,False,False

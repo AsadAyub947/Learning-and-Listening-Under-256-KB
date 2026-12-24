@@ -1,0 +1,6 @@
+config,board_revision,arduino_core,tflm_version,aifes_version,arena_B,flash_B,static_ram_B,peak_sram_inference_B,peak_sram_training_B,capture_ms,segment_ms,preprocess_ms,invoke_ms,train_step_ms,teach_time_s_per_gesture,end_to_label_ms,spotcheck_agreement,seg_missed,seg_false,device_balanced,live_loop_pass,notes
+wide inference,,,,,,,,,,,,,,,,,,,,,,
+narrow inference,,,,,,,,,,,,,,,,,,,,,,
+narrow conv1 random 8b (final),,,,,,,,,,,,,,,,,,,,,,
+wide conv2 random 8b,,,,,,,,,,,,,,,,,,,,,,
+narrow raw random 8b,,,,,,,,,,,,,,,,,,,,,,

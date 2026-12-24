@@ -1,0 +1,15 @@
+file,gesture,expected,detected,missed,false_triggers,fs_hz,accuracy
+synthetic g00,0,10,10,0,0,60.0,1.0
+synthetic g01,1,10,10,0,0,60.0,1.0
+synthetic g02,2,10,10,0,0,60.0,1.0
+synthetic g03,3,10,10,0,0,60.0,1.0
+synthetic g04,4,10,10,0,0,60.0,1.0
+synthetic g05,5,10,10,0,0,60.0,1.0
+synthetic g06,6,10,10,0,0,60.0,1.0
+synthetic g07,7,10,10,0,0,60.0,0.8
+synthetic g08,8,10,10,0,0,60.0,1.0
+synthetic g09,9,10,10,0,0,60.0,0.2
+synthetic g10,10,10,10,0,0,60.0,1.0
+synthetic g11,11,10,10,0,0,60.0,1.0
+synthetic g12,12,10,10,0,0,60.0,1.0
+synthetic g13,13,10,10,0,0,60.0,1.0

@@ -1,0 +1,7 @@
+balanced,old,taught,mirror,buffer_used,model,config,train_mem_B,buffer_cap
+0.6734889989166397,,,,,narrow_full,narrow-full-random-INT8-input-replay,37584,414
+0.08537942104692892,,,,,narrow_full,narrow-full-random-INT8-input-replay,37584,414
+,0.8268762082716558,,,,narrow_full,narrow-full-random-INT8-input-replay,37584,414
+,,0.5201017895616233,,,narrow_full,narrow-full-random-INT8-input-replay,37584,414
+,,,0.37076502732240435,,narrow_full,narrow-full-random-INT8-input-replay,37584,414
+,,,,390.0,narrow_full,narrow-full-random-INT8-input-replay,37584,414

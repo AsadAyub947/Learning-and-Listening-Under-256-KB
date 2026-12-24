@@ -1,0 +1,2 @@
+model,config,base_FP32_visitor_accuracy,base_INT8_visitor_accuracy,quantization_drop_pp,model_bytes,parameters,MACs
+narrow_base,8/16/32-PTQ-INT8,0.9113,0.8807,3.06,9176,2934,30656

@@ -1,0 +1,50 @@
+{
+ "wake old|model_b3": {
+  "gate": -35.0,
+  "thr_w": 0.9,
+  "consec": 1,
+  "refr": 2.5,
+  "D": 0.75,
+  "thr_c": 0.5
+ },
+ "wake old|candidate_qat": {
+  "gate": -35.0,
+  "thr_w": 0.95,
+  "consec": 1,
+  "refr": 2.5,
+  "D": 1.0,
+  "thr_c": 0.5
+ },
+ "wake old|cmd DS-CNN64-noise": {
+  "gate": -45.0,
+  "thr_w": 0.6,
+  "consec": 1,
+  "refr": 2.5,
+  "D": 1.0,
+  "thr_c": 0.5
+ },
+ "wake DS-CNN16-noise|model_b3": {
+  "gate": -35.0,
+  "thr_w": 0.7,
+  "consec": 1,
+  "refr": 2.5,
+  "D": 1.0,
+  "thr_c": 0.5
+ },
+ "wake DS-CNN16-noise|candidate_qat": {
+  "gate": -35.0,
+  "thr_w": 0.7,
+  "consec": 1,
+  "refr": 2.5,
+  "D": 1.0,
+  "thr_c": 0.5
+ },
+ "wake DS-CNN16-noise|cmd DS-CNN64-noise": {
+  "gate": null,
+  "thr_w": 0.5,
+  "consec": 2,
+  "refr": 1.5,
+  "D": 1.0,
+  "thr_c": 0.7
+ }
+}

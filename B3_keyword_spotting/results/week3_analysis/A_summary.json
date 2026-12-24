@@ -1,0 +1,78 @@
+{
+  "A1_reproduced_previous_table": true,
+  "A2": {
+    "silent_block_pct": 13.958333333333334,
+    "exact_zero_pct": 9.626921874999999,
+    "n_silent_runs_ge1s": 26,
+    "gt_last_end_s": 570.593
+  },
+  "A3": {
+    "snr_median": -86.31513742324329,
+    "n_ge05": {
+      "p_wake_max_scored_windows": 18,
+      "p_wake_oracle_centre": 9,
+      "p_wake_best_offset": 19,
+      "p_cmdmodel_marvin_oracle": 8
+    },
+    "missed_thr05": 27,
+    "missed_even_best_offset_lt05": 23,
+    "snr_detected": -88.25214612930824,
+    "snr_missed": -13.406857084763981
+  },
+  "A4": {
+    "tp_at_0": 16,
+    "best_tp": 19,
+    "best_shift": 2.0
+  },
+  "A5": {
+    "stream_active_windows": 8.696,
+    "stream_event_oracle": 9.746,
+    "test_marvin": 8.987,
+    "test_unknown": 8.439,
+    "test_commands": 7.911,
+    "test_silence": 11.497
+  },
+  "A6": {
+    "n_fp": 325,
+    "n_dup": 0,
+    "fp_after_last_gt": 213,
+    "cmd_argmax": {
+      "marvin": 164,
+      "unknown": 115,
+      "down": 12,
+      "left": 10,
+      "right": 8,
+      "on": 5,
+      "off": 4,
+      "stop": 3,
+      "up": 2,
+      "go": 2
+    }
+  },
+  "A7": {
+    "V0 wake (reset frontend) [baseline]": {
+      "max_recall": 0.5581395348837209,
+      "min_fph": 477.0
+    },
+    "V1 wake (continuous frontend)": {
+      "max_recall": 0.27906976744186046,
+      "min_fph": 120.0
+    },
+    "V2 11-class DS-CNN64 P(marvin)": {
+      "max_recall": 0.627906976744186,
+      "min_fph": 564.0
+    },
+    "V3 11-class P(marvin), argmax==marvin": {
+      "max_recall": 0.5116279069767442,
+      "min_fph": 564.0
+    },
+    "V4 wake, 3-window moving average": {
+      "max_recall": 0.5116279069767442,
+      "min_fph": 87.0
+    },
+    "V5 wake x 11-class agreement (geo-mean)": {
+      "max_recall": 0.5116279069767442,
+      "min_fph": 285.0
+    }
+  }
+}

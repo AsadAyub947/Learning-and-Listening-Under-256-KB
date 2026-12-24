@@ -1,0 +1,5 @@
+model,file,flash_KB,tflite_params,MACs_M,conv_MAC_share_pct,fc_param_share_pct,peak_act_pair_KB,n_ops,ops
+B3-0 plain CNN (INT8),b3_baseline_int8_fixed.tflite,83.77,76875,13.857,99.8,27.5,76.25,10,"['CONV_2D', 'DELEGATE', 'FULLY_CONNECTED', 'MAX_POOL_2D', 'RESHAPE', 'SOFTMAX']"
+"B3-3 selected DS-CNN64 s(2,4) (INT8 PTQ)",model_b3.tflite,47.2,22539,5.313,100.0,3.2,31.25,14,"['AVERAGE_POOL_2D', 'CONV_2D', 'DELEGATE', 'DEPTHWISE_CONV_2D', 'FULLY_CONNECTED', 'SOFTMAX']"
+Wake DS-CNN16 2-block (INT8),model_b3_wake.tflite,9.88,1571,0.36,100.0,3.2,7.81,10,"['AVERAGE_POOL_2D', 'CONV_2D', 'DELEGATE', 'DEPTHWISE_CONV_2D', 'FULLY_CONNECTED', 'SOFTMAX']"
+"KD student DS-CNN32 s(2,4) (INT8 PTQ)",ds32_s24_distilled_int8.tflite,26.07,7179,1.632,100.0,5.1,15.62,18,"['AVERAGE_POOL_2D', 'CONV_2D', 'DELEGATE', 'DEPTHWISE_CONV_2D', 'FULLY_CONNECTED', 'PACK', 'RESHAPE', 'SHAPE', 'SOFTMAX', 'STRIDED_SLICE']"

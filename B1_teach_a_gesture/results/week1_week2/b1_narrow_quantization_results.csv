@@ -1,0 +1,2 @@
+architecture,parameters,MACs,wide_fp32,narrow_fp32,narrow_int8,quantization_loss,prediction_agreement,model_size_bytes,input_scale,input_zero_point,operators
+8/16/32,2934,30656,0.8715596199035645,0.9113149847094801,0.8807339449541285,0.030581039755351647,0.9602446483180428,9176,0.06916964054107666,-18,"AVERAGE_POOL_2D,CONV_2D,DELEGATE,FULLY_CONNECTED,SOFTMAX"

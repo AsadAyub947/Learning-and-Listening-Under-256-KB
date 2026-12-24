@@ -1,0 +1,4 @@
+config,teach_time_s_per_gesture,inference_latency_ms,peak_training_SRAM_B,flash_bytes,arena_bytes,live_loop_pass,measurement_owner
+wide raw replay,,,,,,,Person A
+wide selective replay,,,,,,,Person A
+narrow full training,,,,,,,Person A

@@ -1,0 +1,8 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+1 final: EMULATED BOARD 15/50 correct, 1 false, wakes 45 ok / 174 false | HOST 15/50 correct, 2 false, wakes 46 ok / 174 false
+   wakes: board 219, host 220, at the same time 210 | of those same word 99.0 %, same send decision 100.0 %, largest confidence difference 0.035 | CMD lines 16
+   resyncs / overruns: [('0', '0')] | warnings: 0 | finished: True
+2 cmd_v2: EMULATED BOARD 10/50 correct, 3 false, wakes 40 ok / 132 false | HOST 9/50 correct, 3 false, wakes 40 ok / 130 false
+   wakes: board 172, host 170, at the same time 168 | of those same word 94.6 %, same send decision 99.4 %, largest confidence difference 0.114 | CMD lines 13
+   resyncs / overruns: [('0', '0')] | warnings: 0 | finished: True
+COMPARE OK

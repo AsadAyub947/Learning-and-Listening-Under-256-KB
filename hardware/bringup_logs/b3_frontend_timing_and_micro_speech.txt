@@ -1,0 +1,112 @@
+FEATURE us per 20 ms slice: 2741.47 | per 250 ms hop (12.5 slices): 34268.35
+FEATURE us per 20 ms slice: 2652.68 | per 250 ms hop (12.5 slices): 33158.45
+Heard unknown (205) @4528ms
+FEATURE us per 20 ms slice: 2590.45 | per 250 ms hop (12.5 slices): 32380.63
+FEATURE us per 20 ms slice: 2548.81 | per 250 ms hop (12.5 slices): 31860.08
+Heard unknown (202) @6544ms
+FEATURE us per 20 ms slice: 2517.04 | per 250 ms hop (12.5 slices): 31462.97
+FEATURE us per 20 ms slice: 2491.10 | per 250 ms hop (12.5 slices): 31138.77
+Heard unknown (236) @8064ms
+FEATURE us per 20 ms slice: 2472.49 | per 250 ms hop (12.5 slices): 30906.11
+FEATURE us per 20 ms slice: 2455.16 | per 250 ms hop (12.5 slices): 30689.51
+Heard unknown (203) @10144ms
+FEATURE us per 20 ms slice: 2442.45 | per 250 ms hop (12.5 slices): 30530.63
+FEATURE us per 20 ms slice: 2430.96 | per 250 ms hop (12.5 slices): 30387.02
+FEATURE us per 20 ms slice: 2421.03 | per 250 ms hop (12.5 slices): 30262.82
+FEATURE us per 20 ms slice: 2413.31 | per 250 ms hop (12.5 slices): 30166.32
+Heard unknown (201) @14160ms
+FEATURE us per 20 ms slice: 2405.61 | per 250 ms hop (12.5 slices): 30070.19
+Heard unknown (247) @15680ms
+FEATURE us per 20 ms slice: 2399.05 | per 250 ms hop (12.5 slices): 29988.07
+Heard no (202) @16960ms
+FEATURE us per 20 ms slice: 2393.18 | per 250 ms hop (12.5 slices): 29914.80
+FEATURE us per 20 ms slice: 2388.00 | per 250 ms hop (12.5 slices): 29849.96
+FEATURE us per 20 ms slice: 2383.33 | per 250 ms hop (12.5 slices): 29791.57
+Heard unknown (201) @20016ms
+FEATURE us per 20 ms slice: 2379.02 | per 250 ms hop (12.5 slices): 29737.70
+FEATURE us per 20 ms slice: 2375.02 | per 250 ms hop (12.5 slices): 29687.72
+FEATURE us per 20 ms slice: 2371.75 | per 250 ms hop (12.5 slices): 29646.82
+FEATURE us per 20 ms slice: 2368.22 | per 250 ms hop (12.5 slices): 29602.71
+FEATURE us per 20 ms slice: 2365.13 | per 250 ms hop (12.5 slices): 29564.08
+Heard unknown (203) @24176ms
+FEATURE us per 20 ms slice: 2362.15 | per 250 ms hop (12.5 slices): 29526.83
+Heard unknown (205) @25696ms
+FEATURE us per 20 ms slice: 2359.58 | per 250 ms hop (12.5 slices): 29494.75
+FEATURE us per 20 ms slice: 2357.25 | per 250 ms hop (12.5 slices): 29465.68
+Heard unknown (202) @27216ms
+FEATURE us per 20 ms slice: 2355.15 | per 250 ms hop (12.5 slices): 29439.36
+FEATURE us per 20 ms slice: 2353.15 | per 250 ms hop (12.5 slices): 29414.40
+FEATURE us per 20 ms slice: 2351.22 | per 250 ms hop (12.5 slices): 29390.23
+FEATURE us per 20 ms slice: 2349.15 | per 250 ms hop (12.5 slices): 29364.43
+FEATURE us per 20 ms slice: 2347.40 | per 250 ms hop (12.5 slices): 29342.47
+FEATURE us per 20 ms slice: 2345.47 | per 250 ms hop (12.5 slices): 29318.34
+FEATURE us per 20 ms slice: 2343.95 | per 250 ms hop (12.5 slices): 29299.31
+Heard unknown (204) @34304ms
+FEATURE us per 20 ms slice: 2342.39 | per 250 ms hop (12.5 slices): 29279.85
+FEATURE us per 20 ms slice: 2340.85 | per 250 ms hop (12.5 slices): 29260.67
+Heard unknown (207) @36432ms
+FEATURE us per 20 ms slice: 2339.52 | per 250 ms hop (12.5 slices): 29243.96
+Heard unknown (219) @37952ms
+FEATURE us per 20 ms slice: 2338.30 | per 250 ms hop (12.5 slices): 29228.78
+FEATURE us per 20 ms slice: 2337.20 | per 250 ms hop (12.5 slices): 29215.03
+Heard unknown (236) @39488ms
+FEATURE us per 20 ms slice: 2336.13 | per 250 ms hop (12.5 slices): 29201.68
+Heard no (208) @40704ms
+FEATURE us per 20 ms slice: 2335.09 | per 250 ms hop (12.5 slices): 29188.61
+FEATURE us per 20 ms slice: 2334.13 | per 250 ms hop (12.5 slices): 29176.63
+Heard unknown (202) @42352ms
+FEATURE us per 20 ms slice: 2333.06 | per 250 ms hop (12.5 slices): 29163.25
+FEATURE us per 20 ms slice: 2332.13 | per 250 ms hop (12.5 slices): 29151.57
+FEATURE us per 20 ms slice: 2331.35 | per 250 ms hop (12.5 slices): 29141.88
+Heard unknown (203) @45392ms
+FEATURE us per 20 ms slice: 2330.73 | per 250 ms hop (12.5 slices): 29134.15
+FEATURE us per 20 ms slice: 2329.75 | per 250 ms hop (12.5 slices): 29121.88
+Heard unknown (205) @47776ms
+FEATURE us per 20 ms slice: 2329.04 | per 250 ms hop (12.5 slices): 29112.98
+FEATURE us per 20 ms slice: 2328.32 | per 250 ms hop (12.5 slices): 29104.02
+FEATURE us per 20 ms slice: 2327.75 | per 250 ms hop (12.5 slices): 29096.92
+FEATURE us per 20 ms slice: 2327.15 | per 250 ms hop (12.5 slices): 29089.39
+Heard unknown (205) @51616ms
+FEATURE us per 20 ms slice: 2326.57 | per 250 ms hop (12.5 slices): 29082.07
+FEATURE us per 20 ms slice: 2325.87 | per 250 ms hop (12.5 slices): 29073.43
+FEATURE us per 20 ms slice: 2325.15 | per 250 ms hop (12.5 slices): 29064.39
+Heard unknown (203) @54912ms
+FEATURE us per 20 ms slice: 2324.50 | per 250 ms hop (12.5 slices): 29056.26
+FEATURE us per 20 ms slice: 2323.87 | per 250 ms hop (12.5 slices): 29048.32
+Heard unknown (230) @56448ms
+FEATURE us per 20 ms slice: 2323.31 | per 250 ms hop (12.5 slices): 29041.34
+FEATURE us per 20 ms slice: 2322.92 | per 250 ms hop (12.5 slices): 29036.48
+Heard unknown (204) @58272ms
+FEATURE us per 20 ms slice: 2322.55 | per 250 ms hop (12.5 slices): 29031.92
+FEATURE us per 20 ms slice: 2321.94 | per 250 ms hop (12.5 slices): 29024.25
+FEATURE us per 20 ms slice: 2321.32 | per 250 ms hop (12.5 slices): 29016.46
+Heard unknown (206) @61632ms
+FEATURE us per 20 ms slice: 2320.90 | per 250 ms hop (12.5 slices): 29011.19
+FEATURE us per 20 ms slice: 2320.55 | per 250 ms hop (12.5 slices): 29006.93
+FEATURE us per 20 ms slice: 2320.19 | per 250 ms hop (12.5 slices): 29002.32
+FEATURE us per 20 ms slice: 2319.91 | per 250 ms hop (12.5 slices): 28998.89
+FEATURE us per 20 ms slice: 2319.41 | per 250 ms hop (12.5 slices): 28992.57
+FEATURE us per 20 ms slice: 2319.06 | per 250 ms hop (12.5 slices): 28988.28
+Heard unknown (213) @67056ms
+FEATURE us per 20 ms slice: 2318.81 | per 250 ms hop (12.5 slices): 28985.08
+FEATURE us per 20 ms slice: 2318.48 | per 250 ms hop (12.5 slices): 28980.96
+FEATURE us per 20 ms slice: 2318.08 | per 250 ms hop (12.5 slices): 28976.03
+FEATURE us per 20 ms slice: 2317.82 | per 250 ms hop (12.5 slices): 28972.73
+Heard unknown (204) @72000ms
+FEATURE us per 20 ms slice: 2317.46 | per 250 ms hop (12.5 slices): 28968.29
+FEATURE us per 20 ms slice: 2317.17 | per 250 ms hop (12.5 slices): 28964.64
+FEATURE us per 20 ms slice: 2316.87 | per 250 ms hop (12.5 slices): 28960.88
+FEATURE us per 20 ms slice: 2316.63 | per 250 ms hop (12.5 slices): 28957.89
+FEATURE us per 20 ms slice: 2316.32 | per 250 ms hop (12.5 slices): 28953.95
+Heard unknown (202) @76272ms
+FEATURE us per 20 ms slice: 2316.00 | per 250 ms hop (12.5 slices): 28950.01
+FEATURE us per 20 ms slice: 2315.63 | per 250 ms hop (12.5 slices): 28945.32
+FEATURE us per 20 ms slice: 2315.37 | per 250 ms hop (12.5 slices): 28942.18
+FEATURE us per 20 ms slice: 2315.03 | per 250 ms hop (12.5 slices): 28937.94
+FEATURE us per 20 ms slice: 2314.82 | per 250 ms hop (12.5 slices): 28935.25
+Heard unknown (201) @81760ms
+FEATURE us per 20 ms slice: 2314.46 | per 250 ms hop (12.5 slices): 28930.77
+FEATURE us per 20 ms slice: 2314.26 | per 250 ms hop (12.5 slices): 28928.28
+FEATURE us per 20 ms slice: 2314.02 | per 250 ms hop (12.5 slices): 28925.30
+FEATURE us per 20 ms slice: 2313.71 | per 250 ms hop (12.5 slices): 28921.37
+FEATURE us per 20 ms slice: 2313.44 | per 250 ms hop (12.5 slices): 28918.04

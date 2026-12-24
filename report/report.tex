@@ -1,0 +1,362 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,multirow,makecell,array}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{3.5pt}
+\newcommand{\dev}{\textsuperscript{D}}
+\newcommand{\hst}{\textsuperscript{H}}
+\newcommand{\emu}{\textsuperscript{E}}
+\newcommand{\est}{\textsuperscript{Est}}
+\newcommand{\repo}{\textbf{[repository URL]}}
+
+\title{\vspace{-0.6cm}\textbf{Learning and Listening Under 256 KB:\\ On-Device Continual Gesture Learning and Cascaded Keyword Spotting on the Arduino Nano 33 BLE Sense}}
+\author{Group 17: Asad Ayub \quad Mukhammad Khasnen \quad Abdulala Taha\\[2pt]
+\small AI624 AI on Edge Devices, Track B (Projects B1 and B3), Fall 2026}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-0.8cm}
+
+\begin{abstract}
+We built two systems on one Arduino Nano 33 BLE Sense (Cortex-M4F at 64\,MHz, 256\,KB SRAM, 1\,MB flash) and improved each from a deliberately plain baseline through a measured lineage over three weeks. \textbf{B1 (Teach-a-Gesture)} learns six new 6DMG gestures on the board from five examples each. The plain INT8 1D CNN forgets everything as soon as it learns (old-gesture accuracy 87\% $\to$ 0\%, balanced accuracy 0.08). Shrinking an unused tensor-arena reservation raised the measured learning budget from 164 to 192\,KiB (196,580\,B); raw replay inside that budget lifts balanced accuracy to $0.79\pm0.06$; a half-width network trained with QAT keeps it within the visitor spread ($0.78\pm0.06$) with 3.5$\times$ fewer MACs, half the flash, 2.4$\times$ faster inference on the board (10.4 $\to$ 4.4\,ms) and room for 573 instead of 112 replay samples. The full teach-and-recognise loop now runs on the Nano: 5.2--6.1\,s of on-device training per gesture, 18--22\,s per live teach, 307\,ms from the end of a gesture to its label, using 192.6 of the 196.6\,kB budget. \textbf{B3 (cascaded keyword spotting)} listens for ``Marvin'' followed by one of eight commands. The plain 2D CNN takes 1,156\,ms per 1\,s window against a 250\,ms hop (474\% duty cycle). A depthwise-separable CNN with an early frequency stride, a gate$\to$wake$\to$command cascade with a 1\,s ring buffer, noise training, and finally a distilled, Taylor-pruned temporal network bring the command model to 93.6\% (clean) / 74.9\% (noisy) clip accuracy at 1.04\,M MACs and 93--95\,ms on the board, with a live duty cycle of 10.7--17.2\% over USB (16.2--26.0\% with BLE on) and no dropped audio. Along the way we found that the benchmark stream we used in Weeks 1--2 did not match its labels, that a TFLM build silently mis-reads per-channel scales in dense layers, and that QAT and distillation gave no gain over plain fine-tuning for our deployed model; all three are reported with the experiments that established them. Code: \repo.
+\end{abstract}
+
+\section{Introduction}
+Microcontroller ML is usually judged by accuracy on clips. Track B asks a harder question: does the system \emph{fit} and \emph{keep up} on the device, and can each improvement be traced to a measurement on the previous version? We answer it for two projects that stress the board in opposite ways.
+
+\textbf{B1} is a memory problem. Learning must happen on the Nano in whatever SRAM remains after inference, and every trainable float32 parameter costs 12\,B (weight, gradient, momentum). Replay prevents catastrophic forgetting, but every byte spent on training memory is a replay sample that cannot be stored.
+\textbf{B3} is a time problem. A new 1\,s window arrives every 250\,ms, so features plus inference must finish in 250\,ms or always-on listening is impossible; the CPU duty cycle is the primary metric.
+
+We followed the project's rule for every change: the measurement that motivated it, what was modified, the delta on every reported metric, and why. Section~\ref{sec:overview} describes the platform and evaluation paths, \S\ref{sec:problem} formalises the two budgets, \S\ref{sec:method} gives the methods, \S\ref{sec:results} reports results week by week with the full lineage, and \S\ref{sec:discussion} discusses what transferred across the two projects. Every number is labelled by where it was measured: \dev{} on the Nano, \hst{} on a host with the identical INT8 model, \emu{} the real sketch on an emulated Cortex-M4, \est{} computed.
+
+\textbf{Contributions.} (i) A measured SRAM account for on-device continual learning, checked against the board's run-time high-water mark to within 2\% (\S\ref{sec:b1w3}). (ii) A complete raw-vs-latent replay study at a fixed budget (4 splits $\times$ 2 policies $\times$ 3 bit-widths $\times$ 2 widths $\times$ 7 visitors). (iii) A cascaded KWS system whose command model runs 4.7$\times$ faster than the Week 2 DS-CNN on the board while gaining 8.3 points of clean and 23.6 points of noisy clip accuracy. (iv) Three negative or corrective findings that changed our conclusions: a mismatched benchmark file, a TFLM dense-layer quantisation bug, and QAT/KD gains that vanish against a matched control.
+
+\section{Literature review}
+\textbf{Continual learning on microcontrollers.} Experience replay~\cite{rolnick2019replay} mixes stored old samples into each update and is the standard remedy for catastrophic forgetting in class-incremental learning. Latent replay~\cite{pellegrini2020latent} freezes the network up to a split layer and stores activations there, so only the layers above are trained; a deeper split saves training memory but reduces plasticity. Ravaglia et al.~\cite{ravaglia2021tinyml} quantise latent replays to 8 bits and below on a RISC-V MCU, but their largest setting needs up to 64\,MB. TinyTL~\cite{cai2020tinytl} and MCUNetV3~\cite{lin2022ondevice} show that activations, not parameters, often dominate training memory, and reach full training under 256\,KB with sparse updates and compiler support. iCaRL's herding~\cite{rebuffi2017icarl} selects exemplars close to the class mean. AIfES~\cite{aifes} provides backpropagation on Arduino-class devices. Our setting is closest to~\cite{ravaglia2021tinyml} but with three orders of magnitude less memory, which is why we account for every byte.
+
+\textbf{Keyword spotting.} Hello Edge~\cite{zhang2017hello} established depthwise-separable CNNs (DS-CNN) as the accuracy/compute sweet spot for KWS on Cortex-M, and MLPerf Tiny~\cite{banbury2021mlperf} adopted DS-CNN as its reference and defines the 20-minute ``Marvin'' streaming benchmark we use. TC-ResNet~\cite{choi2019tcresnet} treats the mel bins as channels and convolves over time only, which cuts MACs sharply. Attention models~\cite{berg2021kwt} reach high accuracy but have been too slow at this clock rate~\cite{kwttiny}. CMSIS-NN~\cite{lai2018cmsisnn} provides optimised INT8 kernels. Speech Commands~\cite{warden2018speech} is our dataset. For compression we use integer quantisation and QAT~\cite{jacob2018quantization}, knowledge distillation~\cite{hinton2015distilling}, and first-order Taylor channel pruning~\cite{molchanov2019importance}. Hard-routed cascades and early exits~\cite{ghanathe2022early} spend compute only when a cheap detector fires.
+
+\section{Detailed project overview}
+\label{sec:overview}
+\textbf{Platform and toolchain.} Arduino Nano 33 BLE Sense Rev\,1 (nRF52840, LSM9DS1 IMU, PDM microphone), Arduino IDE 2.3.x with Arduino Mbed OS Nano Boards 4.6.0. B1 final firmware: \texttt{Chirale\_TensorFlowLite} (TFLM, \texttt{tflm=1}) for INT8 inference plus float32 forward/backward code in the sketch for training. B3 firmware and all Week 1--2 sketches: \texttt{Harvard\_TinyMLx} 1.2.4-Alpha (a 2021 TFLM with the micro\_speech front end). Training ran on Google Colab (TensorFlow 2.22, Keras 3.15); timing on the board uses \texttt{micros()} or the DWT cycle counter, arena size from \texttt{arena\_used\_bytes()}, flash and static RAM from the build output, free SRAM from a run-time largest-free-block search (Appendix~\ref{app:repro}). We write KB for 1,000\,B; KiB is 1,024\,B.
+
+\textbf{Team and workflow.} One member held the board and owned every device measurement and both firmware loops; one owned the B1 host side (data, models, replay simulator, deployment package, B1 lineage); one owned the B3 host side (data, streaming harness, models, compression, B3 lineage). Each week ended with a handover of models (C headers, golden test vectors) to the board and of measured constants back to the host, so host simulations always used device-measured timings.
+
+\textbf{Evaluation paths.} Accuracy sweeps ran on the host with the identical INT8 model, preprocessing and update rule, as the project allows, and were tied to the board by spot-checks: B1 compares predicted classes on fixed INT8 inputs; B3's final firmware runs a boot self-test with golden vectors (audio $\to$ features $\to$ INT8 input $\to$ output) from the host. Latency, SRAM and flash are always device measurements.
+
+\textbf{Timeline.} Week 1 (to 29 Nov): baselines trained, quantised, deployed and characterised; forgetting and the memory wall (B1); real-time deficit and streaming failure (B3). Week 2 (to 6 Dec): replay study (B1); streaming fixes, DS-CNN, cascade (B3). Week 3 (to 20 Dec, final measurements to 22 Dec): width reduction with QAT and the on-device loop (B1); benchmark correction, ring buffer, noise training, compression, temporal network and BLE integration (B3).
+
+\section{Problem formulation}
+\label{sec:problem}
+\textbf{B1.} The 14 straight-line 6DMG gestures~\cite{chen2012sixdmg} are pre-trained on 12 users (2 more for validation); the 6 rotational gestures (four circles, then twist clockwise and its mirror) are taught in fixed order on the device, 5 examples each from one visitor, and evaluated on that visitor's remaining recordings over all 20 classes; this is repeated for 7 visitors. The headline metric is balanced accuracy $\tfrac12(\text{acc}_\text{old}+\text{acc}_\text{taught})$; differences within the spread across visitors are ties, and on a tie we keep the cheaper option. All learning state must fit the budget $B$ measured on the board with the inference model loaded:
+\begin{equation}
+\underbrace{12\,P_\text{train}}_{\text{weights+grad+mom.}} + M_\text{act} + M_\text{teach} + N\cdot s_k(b) \;\le\; B,
+\qquad s_k(b)=\tfrac{b}{8}\,|z_k|,
+\label{eq:budget}
+\end{equation}
+where $P_\text{train}$ is the number of parameters above split $k$, $M_\text{act}$ the saved activations and activation-gradient buffers, $M_\text{teach}$ the five new samples, and $N$ replay samples of size $s_k(b)$ (latent $z_k$ stored at $b$ bits). Moving the split deeper lowers $P_\text{train}$ and raises $N$ but freezes more of the network; lowering $b$ raises $N$ but adds quantisation noise. The project asks where this balance falls.
+
+\textbf{B3.} Speech Commands V2~\cite{warden2018speech}, 11 classes (wake word ``Marvin'', \emph{left, right, up, down, go, stop, on, off}, unknown, silence), official speaker-disjoint splits (43,089/5,091/5,645 clips). Each 1\,s window (49$\times$40 micro\_speech features) is evaluated every $T=250$\,ms. The duty cycle of hop $h$ is
+\begin{equation}
+D_h=\frac{t_\text{fe}+g_h\,t_\text{wake}+c_h\,t_\text{cmd}}{T},
+\label{eq:duty}
+\end{equation}
+with $g_h\in\{0,1\}$ the energy gate and $c_h\in\{0,1\}$ a wake-triggered command run. Always-on listening requires mean $D<1$ and, without buffering, $D_h<1$ on every hop. Streaming quality is measured on the MLPerf Tiny 20-minute stream (50 wake words under music, babble and speech) with test-split commands inserted after each wake word: correct commands, false commands, and false wakes per hour.
+
+\section{Methodology}
+\label{sec:method}
+\subsection{B1: Teach-a-Gesture}
+\textbf{Data and preprocessing.} 6DMG MATLAB export, 21 right-handed users, split 12 train / 2 validation / 7 visitors (1,686 / 280 / 981 samples). Each gesture (acc in $g$, gyro in rad/s) is linearly resampled to 64 steps and z-scored with training-user statistics.
+
+\textbf{Baseline.} A plain 1D CNN: three strided convolutions (16/32/64 channels, ``wide''), global average pooling and one dense layer; 10,206 parameters and 106,880 MACs (pooling and dense included). Full-integer INT8 with 300 calibration samples. Because the Nano's TFLM has no \texttt{EXPAND\_DIMS} kernel, we re-expressed the identical network as Conv2D($k{\times}1$) with a fixed batch of one (4 operators, 17.3\,KB, same accuracy).
+
+\textbf{IMU mapping and segmentation.} On the board the IMU runs at 117.8\,Hz (measured) and is resampled to 60\,Hz; gravity lies on the Nano's $z$ axis (6DMG: $y$), so axes are remapped; gyro bias is measured at start-up (2\,s still, 236 samples, about 1.5\,\textdegree/s per axis) and subtracted before converting \textdegree/s to rad/s. Week 1's segmentation (start $>30$\,\textdegree/s, end $<15$\,\textdegree/s for 150\,ms) produced run-on segments during continuous handling, so the final firmware adds bias subtraction, a 20--240-sample length gate at 60\,Hz and a 300\,ms end-of-gesture delay.
+
+\textbf{Replay study.} Host simulation with the exact on-device update rule: 30 SGD steps per gesture (lr 0.01, momentum 0.9), batches of 20 (5 new + 15 replay), class-balanced buffer. Splits: raw input (full network trains), after conv1, after conv2, after pooling (head only). Policies: class-balanced random vs.\ herding~\cite{rebuffi2017icarl}. Storage: 8, 4 and 2 bits. Buffer size at each split is whatever Eq.~\eqref{eq:budget} leaves.
+
+\textbf{Width reduction with QAT.} The same architecture at half width (8/16/32; 2,934 parameters, 30,912 MACs), trained, then fine-tuned for 20 epochs with quantisation-aware training (Adam $2\times10^{-4}$) and converted to INT8. We compare it trained in full and at every split with the wide network at the same budget.
+
+\textbf{On-device loop.} The host sends only a label; the board segments five live repetitions, maps them to the split latent through the frozen INT8 layers, trains the float32 layers above the split with replay, and resumes recognition over all known classes. The deployment package holds the INT8 model, float32 copies of the trainable layers, the initial replay buffer image (stored in flash, copied to SRAM at boot) and the preprocessing constants. Because the 6DMG Wii Remote data and the Nano IMU differ, the quantitative continual-learning check streams held-out visitor recordings to the board over serial (the fallback the project allows); the live teach demo uses the Nano IMU.
+
+\subsection{B3: cascaded keyword spotting}
+\textbf{Baseline.} Three 3$\times$3 Conv2D layers (32/64/64), max-pooling and one dense layer; 76,875 parameters, 13.86\,M MACs; full-integer INT8 with 500 calibration clips. Exported ops that the board lacked (\texttt{SHAPE}/\texttt{STRIDED\_SLICE}/\texttt{PACK} from a dynamic-batch \texttt{Flatten}) were replaced by one fixed \texttt{RESHAPE} and orphan tensors pruned; outputs are bit-identical on 100 check clips.
+
+\textbf{Streaming fixes (Week 2).} Keywords placed at random positions in the 1\,s window (at least 90\% inside), 4,000 partial-word windows labelled unknown, background-noise crops labelled silence, and 1\,s LibriSpeech~\cite{panayotov2015librispeech} crops labelled unknown; posterior smoothing (mean over $n$ windows) with a refractory period.
+
+\textbf{Architecture.} DS-CNNs~\cite{zhang2017hello} with an early stride, chosen because the baseline's first convolution output alone is 61\,KB and 64\% of MACs sit in conv2. Three candidates were trained on the fixed data and timed on the board. A 3-class wake model (Marvin / other speech / silence; DS-CNN16, 0.36\,M MACs) forms the cascade's always-on stage.
+
+\textbf{Compute budget: hard-routed cascade.} Energy gate (dBFS per hop) $\to$ wake model every open hop $\to$ command model \emph{once per wake} on the window ending $D$ seconds later, read from a 1.024\,s int16 ring buffer (32\,KB), so a slow command invoke delays but never drops audio. Operating points (gate, wake threshold, consecutive hops, refractory, $D$, command confidence) are selected on a separate validation stream built from validation words and validation noise.
+
+\textbf{Noise training (Week 3).} Babble, synthetic music and background noise at $-3$ to 20\,dB SNR on 80\% of clips (noise banks split train/val/test), $\pm$250\,ms shifts, continuous-frontend state before each clip, and hard negatives (background windows, partial words); wake and command models fine-tuned from the deployed weights. The firmware requires two consecutive wake hops.
+
+\textbf{Compression and the final model.} (a) QAT (TF-MOT) of the deployed DS-CNN64 against a matched fine-tune+PTQ control, 3 seeds each; (b) distillation~\cite{hinton2015distilling} into DS-CNN40/32 with and without a teacher (T=4, $\alpha$=0.5); (c) a search over 9 temporal networks (TC-ResNet~\cite{choi2019tcresnet} and depthwise temporal CNNs) plus DS-CNN64 with the same recipe as a control, distilled from two host-side teachers (T=3); (d) structured channel pruning by a first-order Taylor score~\cite{molchanov2019importance} (25\% of channels, 65 fine-tuning epochs), compared with random and L1 scores, unstructured sparsity and the same small network from scratch; (e) a 40-epoch noise stage with two noise-trained teachers, 3 seeds. All selection used validation data only. The final model is TC-ResNet with time kernel 5, channels 24/36/48/72 after pruning, 84,383 parameters, 1.04\,M MACs, 105.7\,KB INT8.
+
+\textbf{Last-layer re-quantisation.} The Harvard\_TinyMLx TFLM reads only the first of the per-channel scales that the current converter writes for a dense layer. We re-quantised the last dense layer to one shared scale (\texttt{fc\_fix.py}); all other layers are unchanged.
+
+\textbf{Integration.} The board emits \texttt{CMD,<label>,<conf>,<ms>} over USB serial or the BLE Nordic UART service; a Python 2D simulator (\texttt{sim2d.py}) moves a robot on the laptop.
+
+\section{Results}
+\label{sec:results}
+\subsection{B1, Week 1: baseline, forgetting and the memory wall}
+The wide INT8 baseline reaches 86.1\% on visitors\hst{} (FP32 87.2\%). On the board\dev{} it takes 10.4\,ms per inference (10.3\,M MAC/s, 16\% of a 1-MAC/cycle peak), uses 3.4\,KB of a 32\,KB arena reservation, and leaves 164\,KiB of SRAM free with the model loaded; the flash image is 268\,KB, of which the model is 17\,KB. Board and host agree on 39 of 40 INT8 spot-check inputs. Parameters and compute sit in different layers: conv3 holds 61\% of the parameters, while MACs split 39/46\% between conv2 and conv3.
+
+Teaching without replay erases the base gestures at once: after the first circle, old-gesture accuracy falls from 87\% to 0\% and taught accuracy is exactly $1/k$ after $k$ gestures (Fig.~\ref{fig:b1}a), because single-class batches drive the head to predict only the newest class (balanced 0.08). Training conv3 as well keeps 31.5\% of old accuracy at 3 epochs where head-only keeps 0\%, but at 1 epoch the two are a tie and at 10 or more both collapse. The memory wall (Eq.~\ref{eq:budget}, 20-class head, batch 1) puts full-network training at 150\,KB, of which 83\% is the 12\,B-per-parameter term, leaving room for 37 raw replay samples; at batch 5 the saved activations push conv2--3 and full training over the budget. A Week 2 timing sketch with full-network training buffers measured 187,920\,B of static RAM\dev{}, of which weights+gradients+momentum are 127,152\,B, exactly the formula's value.
+
+\subsection{B1, Week 2: replay under the budget}
+\textbf{The arena was the cheapest win.} The model used 3.4 of the 32\,KB reserved, so we rebuilt with a 4\,KB arena: free SRAM rose to 196,580\,B\dev{} (192\,KiB, +28\,KiB as predicted) with inference time and the 39/40 agreement unchanged. For raw replay this triples the buffer from 38 to 112 samples.
+
+\textbf{Raw replay wins once it has room} (Fig.~\ref{fig:b1}b, Table~\ref{tab:b1q}). At this budget, raw replay reaches $0.791\pm0.057$ against 0.765 (conv1), 0.771 (conv2) and 0.671 (pool). At the old 164\,KiB budget conv2 had been best (0.76) because raw replay was starved at 38 samples; the freed 28\,KiB moved raw replay by +0.10 and conv2 by 0. Pool replay stores the whole training set (capped at 1,996) but only the head learns, so taught accuracy stays near 0.5: a plasticity limit, not a memory limit. Herding lost to random in 57 of 77 paired runs ($-0.04$ on average); with $\le$8 samples per class a buffer needs boundary cases, not typical ones, so herding was discarded. 4-bit storage doubles capacity for $\le$0.01 on latent splits (post-ReLU values tolerate it) and $-0.02$ on raw inputs; at 164\,KiB it made the starved conv1 split usable (0.71$\to$0.74). 2-bit storage collapses every split (0.27--0.52) and was discarded. With raw replay the old gestures stay at 82--87\% after every taught gesture and twist mirror confusion drops from 0.50 to 0.07, because training the first layer lets the network learn the sign of the gyro rotation. Device-timed training steps (one float32 step on the Nano $\times$ 30 epochs $\times$ 20 samples) give 27.5\,s per gesture for raw replay, 20.2\,s (conv1), 9.6\,s (conv2) and 0.7\,s (pool); one training epoch on the board matched the host to five significant digits. We chose raw replay, random, 8-bit, 112 samples.
+
+\begin{table}[t]
+\centering\small
+\caption{B1 replay at the fixed 196.6\,KB budget (random policy; mean $\pm$ spread over 7 visitors\hst). $N$ = replay capacity from Eq.~\eqref{eq:budget}; Bal.\ = balanced accuracy at 8 / 4 / 2 bits. Bold: accepted configuration of each week.}
+\label{tab:b1q}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrlccc}
+\toprule
+Width & Split (trains) & $P_\text{train}$ & Train mem. & $N$ (8/4/2-bit) & Bal.\ 8-bit & Bal.\ 4-bit & Bal.\ 2-bit\\
+\midrule
+wide 16/32/64 & raw (full net) & 10,596 & 153.3 KB & 112 / 225 / 450 & $\mathbf{0.791\pm0.057}$ & 0.768 & 0.265\\
+ & conv1 (conv2--3+head) & 10,100 & 143.8 KB & 103 / 206 / 412 & $0.765\pm0.063$ & 0.761 & 0.457\\
+ & conv2 (conv3+head) & 7,508 & 108.6 KB & 171 / 343 / 687 & $0.771\pm0.039$ & 0.762 & 0.521\\
+ & pool (head only) & 1,300 & 24.1 KB & 1,996 (cap) & $0.671\pm0.048$ & 0.592 & --\\
+\midrule
+narrow 8/16/32 & raw (full net) & 3,132 & 56.4 KB & 365 / 730 / 1,460 & $0.763\pm0.054$ & 0.700 & 0.321\\
+ + QAT & conv1 (conv2--3+head) & 2,884 & 49.8 KB & 573 / 1,146 / 2,293 & $\mathbf{0.777\pm0.058}$ & 0.732 & 0.595\\
+ & conv2 (conv3+head) & 2,228 & 39.9 KB & 612 / 1,224 / 2,448 & $0.713\pm0.062$ & 0.743 & 0.425\\
+ & pool (head only) & 660 & 16.1 KB & 1,996 (cap) & $0.603\pm0.047$ & 0.504 & --\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/b1_results.pdf}
+\caption{B1. (a) Old- and taught-gesture accuracy after each taught gesture, mean of 7 visitors\hst{} (solid: old; open: taught). (b) Balanced accuracy by replay split at the same budget (bars: mean $\pm$ visitor spread; numbers: replay capacity). (c) SRAM for learning by component for four settings (Eq.~\ref{eq:budget}) and as measured on the board for the final setting (hatched: measured replay buffer).}
+\label{fig:b1}
+\end{figure}
+
+\subsection{B1, Week 3: width reduction with QAT, and the loop on the board}
+\label{sec:b1w3}
+\textbf{Motivation.} The accepted Week 2 setting spends 153\,KB of the 196.6\,KB budget on training memory, 83\% of it in the 12\,B-per-parameter term, so the buffer holds only 112 samples ($\approx$5 per class) and training takes 27.5\,s per gesture.
+
+\textbf{Inference benefit.} Halving every layer cuts parameters 3.5$\times$ (10,206 $\to$ 2,934), MACs 3.5$\times$ (106,880 $\to$ 30,912) and the INT8 model from 17,736 to 8,952\,B. Post-training INT8 cost the narrow model 2.96 points on visitors\hst{} (91.1 $\to$ 88.2\%); QAT reduced the drop to 0.51 points (93.0 FP32, 90.6\% INT8), above the wide model's 86.1\%. On the board the narrow model runs in 4.09\,ms standalone and 4.39\,ms in the final firmware\dev{} (wide: 10.4\,ms), with 38/40 spot-check agreement; both mismatches are the same borderline case (swipe left read as swipe up-left).
+
+\textbf{What the freed SRAM buys, and narrow vs.\ wide at the same budget} (Table~\ref{tab:b1q}). Full training of the narrow network needs 56.4\,KB instead of 153.3\,KB, so raw replay holds 365 samples instead of 112; storing replay after conv1 (256\,B per sample instead of 384) gives 573. The narrow network trained in full (0.763--0.770, random/herding) ties selective training of the wide network at conv1 (0.765) and conv2 (0.771) and full training of the wide network (0.791): all differences are inside the 0.04--0.06 visitor spread. Following our tie rule we accepted the cheapest of the tied options, narrow with latent replay after conv1 ($0.777\pm0.058$; old 0.890, taught 0.665). This choice has one cost we report plainly: with conv1 frozen, twist mirror confusion rises from 0.07 (wide raw) to 0.24, and the anticlockwise horizontal circle is the hardest taught gesture (30\%; per-gesture final accuracy 0.60 / 0.30 / 0.92 / 0.79 / 0.52 / 0.86). A second full notebook run selected narrow raw replay (365 samples, $0.782\pm0.051$) instead; the two are a tie, and the board runs the conv1 configuration.
+
+\textbf{On the board} (Table~\ref{tab:b1final}). The complete loop runs on the Nano: capture, segmentation, the frozen INT8 layers, float32 training of conv2--3 and the head with the 573-sample replay buffer, and recognition over all known classes. The run-time high-water mark of learning memory is 192,573\,B\dev{} against 196,480\,B planned on the host and a 196,580\,B budget; the plan overestimated teach buffers (stored on the board as 5 INT8 latents, 1,280\,B, instead of raw float inputs) and the measurement adds a 3,892\,B segmenter. Total SRAM in use is 249,344 of 262,144\,B (95\%). One training step (batch 20) takes 173--210\,ms, i.e.\ 5.2--6.1\,s per gesture, 4.5--5.3$\times$ faster than the Week 2 raw-replay estimate. In the scripted check we reset the board to 14 classes, streamed visitor J3's 30 teach examples and 1,372 test recordings over serial (34\,s, no timeouts): balanced accuracy 0.605 on the board against 0.662 on the host for the same visitor (old 0.826 vs.\ 0.845, taught 0.384 vs.\ 0.478, twist mirror 0.115). J3 is one of the hardest visitors (host mean over all 7 is 0.777), so the board result must be read against J3's host value: old gestures are kept within 2 points, while new gestures are learned 9 points less well, plausibly from a different random replay order and float differences between the sketch and TensorFlow (one run, one visitor). Live teaching with the Nano IMU took 18.4--22.4\,s per gesture (12.3--16.4\,s to perform five examples, 5.2--6.1\,s of training), reached 20 classes, and recognised both taught and base gestures; end of gesture to label is 307.1\,ms, of which 300\,ms is the deliberate end-of-gesture wait, 1.2\,ms preprocessing and 5.9\,ms recognition with the float32 network after learning.
+
+\begin{table}[t]
+\centering\small
+\caption{B1 reporting table: accepted configuration of each week. Accuracy\hst{} is the mean over 7 visitors; all costs are device measurements unless marked.}
+\label{tab:b1final}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}
+\toprule
+ & Week 1 (no replay) & Week 2 (wide, raw replay) & Week 3 final (narrow+QAT, latent@conv1)\\
+\midrule
+Balanced / old / taught & 0.083 / 0.00 / 0.17 & 0.791 / 0.865 / 0.716 & 0.777 / 0.890 / 0.665\\
+Visitor spread & -- & $\pm$0.057 & $\pm$0.058 (board, J3: 0.605 vs.\ host 0.662)\\
+Twist mirror confusion & 0.50 & 0.07 & 0.24 (board, J3: 0.115)\\
+Replay capacity & 0 & 112 raw, 8-bit & 573 latents, 8-bit\\
+Learning SRAM & -- & 191.8 KB of 196.6\est & 192.6 KB of 196.6 (measured)\\
+\quad weights+grad+mom.\ / act. & -- & 127.2 / 18.5 KB\est & 35.6 / 8.3 KB\\
+\quad replay / teach+segmenter & -- & 43.0 / 7.5 KB\est & 147.4 / 5.2 KB\\
+Total SRAM in use & 98 KB & -- & 249.3 KB (95\%)\\
+Training per gesture & 0 & 27.5 s\est{} (device step $\times$ 600) & 5.2--6.1 s (30 steps of 20)\\
+Teaching time per gesture & -- & -- & 18.4--22.4 s live\\
+Inference (INT8) & 10.4 ms & 10.4 ms & 4.39 ms (float after learning 5.9 ms)\\
+End of gesture $\to$ label & -- & 11.1 ms + seg.\ delay & 300 + 1.2 + 5.9 = 307.1 ms\\
+Model flash / MACs & 17.3 KB / 106,880 & 17.7 KB / 106,880 & 8.95 KB / 30,912\\
+Host--device agreement & 39/40 & 39/40 & 38/40 (INT8), 37/40 (float copy)\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{B3, Week 1: real-time deficit and streaming failure}
+The INT8 baseline reaches 87.55\% clip accuracy\hst{} (FP32 87.4\%). On the board\dev{} it takes 1,156\,ms per window (12.0\,M MAC/s, 18.7\% of peak), uses a 78.9\,KB arena (the first convolution's output alone is $49\times40\times32$ INT8 = 61\,KB) and leaves 70\,KB of SRAM free. With 28.9\,ms of feature extraction per hop\dev{}, the always-on path needs 474\% of the CPU: the baseline cannot listen continuously. Conv2 holds 64\% of the MACs (8.85\,M) but only 24\% of the parameters; the dense layer holds 27\% of the parameters and 0.2\% of the MACs. We attributed the streaming failure by testing three causes: keyword alignment (two of five Marvin clips peak at only 22\% and 13\% depending on offset), negatives drawn from isolated words (the model fires on music and speech), and the absence of smoothing (one utterance fires across overlapping windows). The stream numbers measured then (22\% recall, 486 false positives per hour) were later withdrawn (\S\ref{sec:b3w3}); the attribution was confirmed on the corrected stream.
+
+\subsection{B3, Week 2: streaming fixes, architecture and cascade}
+The data fixes made the baseline fire on more real wake words but also on more speech, and cost 9.1 points on centred test clips (87.6 $\to$ 78.5\%); smoothing traded the extra detections back. Table~\ref{tab:b3lineage} lists the three DS-CNNs timed on the board. Width 32 with a 2$\times$2 stride is fast (371\,ms) but weak (71.0\%); width 64 with a 2$\times$2 stride saves little time (880\,ms); striding the frequency axis by 4 gives 85.3\% at 440\,ms with half the arena (38.9\,KB), so it was kept. MACs are a poor proxy for time on this board: DS-CNN32 has 1.6$\times$ fewer MACs than the chosen model but is only 1.2$\times$ faster, because narrow depthwise layers run at 8.8\,M MAC/s and the tiny wake model at 6.0\,M MAC/s against 12.1\,M for wider layers. With the wake model (59.5\,ms\dev, 97.9\% on 3-class clips) running every hop and the command model on a trigger, the board measured a mean duty of 41.4\% for 1-in-10 simulated triggers without a gate or features, but the worst hop reached 200\%: a single command invoke (440\,ms) is longer than one hop.
+
+\begin{table}[t]
+\centering\small
+\caption{B3 improvement lineage. Clip accuracy\hst{} on the 5,645-clip test set (INT8; noisy set in brackets). Time: command-model invoke on the Nano\dev. Stream: correct / false commands of 50 on the corrected 20-minute stream (V: settings chosen on the validation stream; T: tuned on the test stream, reference only).}
+\label{tab:b3lineage}
+\resizebox{\linewidth}{!}{\begin{tabular}{>{\raggedright\arraybackslash}p{0.5cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{1.8cm}rr>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\toprule
+ID & Change (motivated by) & Clip acc. & MACs & Time & Stream & Status\\
+\midrule
+0 & Plain CNN baseline & 87.55\% & 13.86 M & 1,156 ms & withdrawn & baseline; 474\% duty\\
+1 & Data fixes + smoothing (alignment, negatives) & 78.5\% & 13.86 M & 1,156 ms & withdrawn & kept, superseded\\
+2a & DS-CNN32, stride (2,2) (first conv = 61 KB) & 71.0\% & 3.26 M & 371 ms & -- & discarded: too weak\\
+2b & DS-CNN64, stride (2,2) & 81.1\% & 10.62 M & 880 ms & -- & discarded: too slow\\
+3 & \textbf{DS-CNN64, stride (2,4)} & 85.33\% (51.3) & 5.31 M & 440 ms & 2/1 V; 11/7 T & kept (Week 2)\\
+4 & Cascade gate$\to$wake$\to$cmd, 1 s ring, once per wake (worst hop 200\%) & = & = & = & 11/7 T & kept; 0 audio lost\dev\\
+5 & QAT fine-tune (PTQ drop) & 86.81$\pm$0.05\% & 5.31 M & = & 11/2 T & not adopted: = control\\
+5c & Fine-tune + PTQ (control for 5) & 86.72$\pm$0.10\% & 5.31 M & = & 10/11 T & reference\\
+6 & KD $\to$ DS-CNN40 (cheaper cmd model) & 84.60$\pm$1.46\% & 2.36 M & -- & 10/2 T & not adopted: $<$ deployed\\
+7 & Noise training, 2-hop wake (misses in music, FA on speech) & 89.39\% (64.6) & 5.31 M & 445 ms & 9/3 V & kept; now backup\\
+8 & TC-ResNet k5 + KD (cmd 445 ms $>$ hop) & 89.6\% & 1.79 M & 175 ms\est & -- & kept as parent\\
+9 & Taylor channel pruning, 25\% & 89.8\% (3 seeds) & 1.04 M & 116 ms\est & -- & kept\\
+9x & Unstruct.\ 50/80\%, random/L1 score, 2D/temporal hybrids, half time res. & 74--89\% & -- & no gain & -- & discarded\\
+10 & \textbf{Noise KD stage + last-layer fix} & \textbf{93.64\% (74.9)} & \textbf{1.04 M} & \textbf{89.7--94.8 ms} & \textbf{15/2 V} (15/1\emu) & \textbf{final}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{B3, Week 3: corrected benchmark, buffering, noise, compression, final model}
+\label{sec:b3w3}
+\textbf{The benchmark itself was wrong.} Stream recall stayed near 20\% whatever we changed, and 8 of the 50 labelled wake words lay over digital silence. The mono \texttt{long\_wav.wav} we had used is an unseeded regeneration of the MLPerf stream (\texttt{default\_rng()} without a seed), whose bursts are a reshuffle of the labelled durations; the stereo \texttt{sd\_card} copy matches all 50 labels to within 10\,ms. No constant shift or affine time warp fixes the mono file. We withdrew every stream number from Weeks 1--2 and re-measured on the matched file. There the Week 2 wake model alone finds 28/50 wake words with 364 false alarms in 20 minutes (1,092/h): misses concentrate under music (7 of 24 found; median event SNR 5\,dB) and false alarms under running speech, confirming the Week 1 attribution. Running the front end continuously, as the board does, raises recall at $\le$100 false alarms/h from 0 to 32\%.
+
+\textbf{Keeping up.} A host discrete-event simulation of one core compared running the command model once per wake, at every hop, or on the newest window: once per wake on a 1\,s ring buffer drops no window, needs 22--32\,KB, and has a median decision latency of 0.57\,s, against 1.36\,s for repeated runs for only one more correct command. On the board\dev{} the backup firmware (DS-CNN64 models) never overflowed the buffer: worst hop 473\,ms, backlog at most 462 of 1,024\,ms, 0 audio lost, duty 10.8--25.1\%. A Week 2 timing constant had been printed in seconds but labelled milliseconds, understating duty by 1000$\times$; all duty values here are corrected.
+
+\textbf{Noise training} raised the command model from 85.3 to 89.4\% (clean) and 51.3 to 64.6\% (noisy) and the wake model's noisy-clip recall at 1\% false accepts from 17.4 to 37.4\%, at a cost of 98.1 $\to$ 96.3\% 3-class clean accuracy. With settings chosen on the validation stream, the stream result went from 2 correct / 1 false to 9 / 3. A first selection rule ($\le$8 false on validation) gave 15 / 14 on the test stream because real music caused 151 false wakes against 5 on the synthetic-music validation stream; we tightened the cap only after seeing this and report both.
+
+\textbf{Compression against post-training INT8} (Table~\ref{tab:b3comp}). QAT of the deployed DS-CNN64 gave $+1.48$ points ($86.81\pm0.05\%$, McNemar $p\le10^{-4}$ on every seed), but a matched fine-tune followed by PTQ gave $+1.39$ ($86.72\pm0.10\%$), and QAT vs.\ control is not significant ($p=0.32/0.87/0.71$): the gain comes from the extra fine-tuning, not from simulating quantisation. Distillation helped the 2.25$\times$ cheaper DS-CNN40 by $+0.8$ points over the same network without a teacher, but it stayed below the deployed model on average (84.6 vs.\ 85.3\%; one seed reached 86.3\%, the other two were significantly worse). We therefore turned to the architecture. In the final recipe, distillation from two host-side teachers raised DS-CNN64 from 84.9 to 89.3\% and the unpruned temporal network from 86.3 to 89.7\% (with more epochs), and DS-CNN64 trained with the whole final recipe reaches 92.3 / 73.7\%: most of the final gain comes from the training, and the temporal network adds about 1.3 points while needing 5.1$\times$ fewer MACs. Structured Taylor pruning removed 42\% of MACs (1.79 $\to$ 1.04\,M) for 0.3 / 1.0 points; the pruned network beats the same small network trained from scratch (89.8 vs.\ 88.5\%, 3 seeds, with more total training). Unstructured sparsity (50\% or 80\%) gives no speed-up with TFLM's dense kernels, and our first pruning score was worse than random. In the noise stage, distillation adds 0.2 / 0.9 points over the same stage without teachers. QAT was not applied to the final model; it is an 8-bit PTQ model, so the required QAT result is the matched comparison above.
+
+\textbf{A library bug found by the board's self-test.} The Week 3 boot self-test reported a command-model difference of 51 INT8 steps (allowed 0--2) while features (1,960/1,960 values identical) and the wake model matched. The cause is the dense-layer scale handling described in \S\ref{sec:method}: on the 20-minute stream the intended model gives 15 correct / 2 false, the board without the fix would give 22 / \textbf{18}, and with the fix 15 / 2. The fix costs at most 0.05 points. It also means earlier board runs did not compute exactly the host accuracy (for DS-CNN64: 83.1 / 50.1\% instead of 85.3 / 51.3\%).
+
+\begin{table}[t]
+\centering\small
+\caption{B3 compression, reported against post-training INT8 (PTQ), clip accuracy\hst{} (mean $\pm$ sd over 3 seeds where given) and full-cascade stream result (T: tuned on test stream).}
+\label{tab:b3comp}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccl}
+\toprule
+Command model (INT8) & Clean & Noisy & MACs & Size & Stream & Verdict\\
+\midrule
+DS-CNN64, PTQ (deployed W2) & 85.33\% & 51.3\% & 5.31 M & 47 KB & 11/7 T & reference\\
+\quad + QAT fine-tune & 86.81$\pm$0.05 & 51.0 & 5.31 M & 46 KB & 11/2 T & $= $ control\\
+\quad + fine-tune, PTQ (control) & 86.72$\pm$0.10 & -- & 5.31 M & 46 KB & 10/11 T & --\\
+DS-CNN40, KD / no KD & 84.60$\pm$1.46 / 83.77$\pm$1.58 & -- & 2.36 M & 31 KB & 10/2 T & below deployed\\
+DS-CNN32, KD & 83.63 (1 run) & -- & 1.63 M & 26 KB & -- & below deployed\\
+DS-CNN64, final recipe (control) & 92.26 & 73.7 & 5.31 M & 46 KB & -- & training effect\\
+TC-ResNet k5, unpruned + KD & 93.78 & 75.9 & 1.79 M & 173 KB & -- & --\\
+\textbf{TC-ResNet k5, pruned 25\% + KD} & \textbf{93.52 (3 seeds)} & \textbf{74.9} & \textbf{1.04 M} & \textbf{106 KB} & 15/2 & \textbf{final (seed 3: 93.64)}\\
+\quad same, noise stage without KD & 93.48 & 74.0 & 1.04 M & 106 KB & -- & KD: +0.2 / +0.9\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/b3_results.pdf}
+\caption{B3. (a) Clean INT8 clip accuracy against the command model's measured time on the Nano (triangles: noisy clips). (b) CPU duty cycle from Week 1 to the final firmware (light bar: range of 10\,s averages on the board; *Week 2 cascade: simulated 1-in-10 triggers, no gate, features included). (c) Per-stage device time for the Week 3 backup and the final firmware, USB and BLE (light: upper end of the BLE range); dashed: 250\,ms hop.}
+\label{fig:b3}
+\end{figure}
+
+\textbf{Final system on the board} (Table~\ref{tab:b3final}, Fig.~\ref{fig:b3}). All boot checks pass: command invoke 89.65\,ms (\texttt{LATENCY\_CHECK} PASS), wake 59.5\,ms; self-test differences wake 0, command 1, features 1,960/1,960 exact, end-to-end wake score 0.992 on board and host. In live runs over USB the command model takes 93.3--94.8\,ms, 4.7$\times$ faster than the backup model's 445\,ms, the worst hop is 121\,ms (48\% of a hop), and the duty cycle is 10.7--17.2\%: from 474\% in Week 1, the always-on system now leaves 83--89\% of the CPU idle. With BLE on, every stage slows (features 30--35\,ms, wake 72--116\,ms, command 98--183\,ms, worst hop 230.5\,ms, duty 16.2--26.0\%), still inside the hop, but with little margin. No audio was lost in any run. On the board-code emulator the final pair gives 15 correct / 1 false command on the 20-minute stream (host 15/2), against 10/3 for the backup; 81.7\% of clean command clips are accepted and correct and 0.5\% accepted and wrong (noisy: 44.5\% / 1.2\%), because the 0.8 confidence gate makes the board stay silent when unsure.
+
+\begin{table}[t]
+\centering\small
+\caption{B3 final system on the Nano\dev, USB and BLE builds, with the end-to-end latency budget from the end of ``Marvin''.}
+\label{tab:b3final}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcc|lc}
+\toprule
+Measurement & USB & BLE on & Latency stage (USB) & Time\\
+\midrule
+Flash / static RAM & 344,704 B (35\%) / 173,656 B (66\%) & 584,504 B / 198,784 B & wake hop: features + wake & 27 + 63 ms\\
+Arenas wake / cmd & \multicolumn{2}{c|}{10,376 B / 10,740 B (+ 32 KB audio ring)} & command window after wake & 1,000 ms\\
+Command invoke & 93.3--94.8 ms & 98.3--182.5 ms & command inference & 93.9 ms\\
+Wake invoke & 62.7--63.1 ms & 71.7--115.6 ms & window end $\to$ send & 96--110 ms\\
+Features / hop & 26.5--27.0 ms & 29.9--35.3 ms & radio send call & 0 (5 ms BLE)\\
+Worst hop / backlog & 121.4 / 110 ms & 230.5 / 202 ms & host render & not measured\\
+Duty cycle & 10.7--17.2\% & 16.2--26.0\% & \multicolumn{2}{l}{\emph{wake to command sent: about 1.1 s}}\\
+Audio lost & 0 / 0 & 0 / 0 & \multicolumn{2}{l}{\emph{(refractory 1.5 s blocks a 2nd wake)}}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{What the board runs do not show.} The spoken words were not written down, so live accuracy is not scored: over USB 2 of 6 wakes were sent as commands, with BLE on 8 of 19 (\emph{up, right, stop, down, up, left, right, off}; confidence 0.88--0.99), and the rest were rejected (``unknown'' or below the 0.8 confidence gate). The log shows what the board sent, not what the simulator received: \texttt{link\_ms} times only the send call. The runs cover 50--80\,s each.
+
+\section{Discussion}
+\label{sec:discussion}
+\textbf{Measure before optimising.} The largest single gain in B1 came from returning 28\,KiB of tensor arena the model never used: it moved raw replay by $+0.10$ balanced accuracy, more than any model change. In B3, two of the most important results were not improvements at all but corrections: the mismatched benchmark file and the dense-layer scale bug. Both were found because we compared against an independent reference (the audio energy of the labelled intervals; golden vectors computed on the host) rather than trusting a number that looked plausible.
+
+\textbf{Memory and time follow different arithmetic.} In B1, training memory is set by the number of trainable parameters ($12\,P_\text{train}$ was 83\% of full-network training memory), so a half-width network bought 3$\times$ more replay at no accuracy cost; deeper splits only paid off once they unlocked samples a starved buffer needed, and beyond about 100 samples per configuration what mattered was how much of the network could still learn. In B3, MACs predicted time poorly across layer widths (6--12\,M MAC/s), so every candidate was timed on the board, and the decisive change was structural: convolving over time only (TC-ResNet) rather than over the full time--frequency plane.
+
+\textbf{Compression results depend on the control.} QAT and distillation each showed a significant gain over the deployed PTQ model, and each vanished or reversed against a matched control (the same fine-tuning without fake quantisation; the same small network without a teacher). In both projects the honest attribution is that the training budget, not the technique, produced most of the gain; QAT was decisive only where PTQ actually hurt (narrow B1 model, $-2.96$ $\to$ $-0.51$ points).
+
+\textbf{Ties and trade-offs.} We treated differences inside the visitor spread (B1) or within 1--3 of 50 stream events (B3) as ties and chose the cheaper option. This sometimes bought cost at a visible price: the accepted B1 configuration raises twist mirror confusion from 0.07 to 0.24, and the B3 confidence gate trades live acceptance for few false commands.
+
+\textbf{Limitations.} B1: one visitor was evaluated end to end on the board (a 5.7-point gap to the host for that visitor), segmentation misses and false triggers were counted on the Week 2 recording (6 gesture-sized segments, 2 false triggers, 5 run-ons) but not re-counted after the Week 3 fix, the live demo was not scored, and the B1 final firmware's flash size was not logged. B3: live accuracy is not scored; the per-operator profile with CMSIS-NN vs.\ reference-kernel dispatch was not measured; the stream has only 50 events and was used in several comparisons; noise banks share recordings across splits and the clip-set music is synthetic; the Week 1 baseline may have been trained before the final data split was fixed. Neither project measures power (the project uses duty cycle as its proxy).
+
+\section{Conclusion}
+Both systems now fit and keep up on one Nano 33 BLE Sense, and each step from the plain baseline is backed by a device measurement. B1 learns six new gestures on the board from five examples each in 5.2--6.1\,s of training per gesture, keeps old gestures at 89\% (host mean) while reaching 0.78 balanced accuracy, recognises in 4.4\,ms, and does so inside 192.6 of a measured 196.6\,KB budget. B3 went from a model that needed 474\% of the CPU to an always-on cascade at 10.7--17.2\% duty over USB with a command model that is more accurate (93.6\% clean, 74.9\% noisy) and 12$\times$ faster than the baseline. The remaining gaps are on the measurement side: scored live tests for both projects, an operator profile for B3, and wake-word robustness under real music, which is now B3's weakest stage.
+
+\small
+\bibliographystyle{unsrtnat}
+\begin{thebibliography}{99}
+\bibitem{rolnick2019replay} D. Rolnick, A. Ahuja, J. Schwarz, T. Lillicrap, G. Wayne. Experience replay for continual learning. In \emph{NeurIPS}, 2019.
+\bibitem{pellegrini2020latent} L. Pellegrini, G. Graffieti, V. Lomonaco, D. Maltoni. Latent replay for real-time continual learning. In \emph{IROS}, 2020.
+\bibitem{ravaglia2021tinyml} L. Ravaglia, M. Rusci, D. Nadalini, A. Capotondi, F. Conti, L. Benini. A TinyML platform for on-device continual learning with quantized latent replays. \emph{IEEE JETCAS}, 2021.
+\bibitem{cai2020tinytl} H. Cai, C. Gan, L. Zhu, S. Han. TinyTL: Reduce activations, not trainable parameters for efficient on-device learning. In \emph{NeurIPS}, 2020.
+\bibitem{lin2022ondevice} J. Lin, L. Zhu, W.-M. Chen, W.-C. Wang, C. Gan, S. Han. On-device training under 256KB memory. In \emph{NeurIPS}, 2022.
+\bibitem{rebuffi2017icarl} S.-A. Rebuffi, A. Kolesnikov, G. Sperl, C. H. Lampert. iCaRL: Incremental classifier and representation learning. In \emph{CVPR}, 2017.
+\bibitem{aifes} Fraunhofer IMS. AIfES for Arduino. \url{https://github.com/Fraunhofer-IMS/AIfES_for_Arduino}.
+\bibitem{chen2012sixdmg} M. Chen, G. AlRegib, B.-H. Juang. 6DMG: A new 6D motion gesture database. In \emph{MMSys}, 2012.
+\bibitem{zhang2017hello} Y. Zhang, N. Suda, L. Lai, V. Chandra. Hello Edge: Keyword spotting on microcontrollers. arXiv:1711.07128, 2017.
+\bibitem{banbury2021mlperf} C. Banbury et al. MLPerf Tiny benchmark. In \emph{NeurIPS Datasets and Benchmarks}, 2021.
+\bibitem{choi2019tcresnet} S. Choi, S. Seo, B. Shin, H. Byun, M. Kersner, B. Kim, D. Kim, S. Ha. Temporal convolution for real-time keyword spotting on mobile devices. In \emph{Interspeech}, 2019.
+\bibitem{berg2021kwt} A. Berg, M. O'Connor, M. T. Cruz. Keyword Transformer: A self-attention model for keyword spotting. In \emph{Interspeech}, 2021.
+\bibitem{kwttiny} KWT-Tiny: RISC-V accelerated, embedded keyword spotting transformer. 2024.
+\bibitem{lai2018cmsisnn} L. Lai, N. Suda, V. Chandra. CMSIS-NN: Efficient neural network kernels for Arm Cortex-M CPUs. arXiv:1801.06601, 2018.
+\bibitem{warden2018speech} P. Warden. Speech Commands: A dataset for limited-vocabulary speech recognition. arXiv:1804.03209, 2018.
+\bibitem{jacob2018quantization} B. Jacob et al. Quantization and training of neural networks for efficient integer-arithmetic-only inference. In \emph{CVPR}, 2018.
+\bibitem{hinton2015distilling} G. Hinton, O. Vinyals, J. Dean. Distilling the knowledge in a neural network. arXiv:1503.02531, 2015.
+\bibitem{molchanov2019importance} P. Molchanov, A. Mallya, S. Tyree, I. Frosio, J. Kautz. Importance estimation for neural network pruning. In \emph{CVPR}, 2019.
+\bibitem{ghanathe2022early} N. P. Ghanathe, V. Seshadri, R. Sharma, S. Wilton, A. Kumar. Efficient keyword spotting through hardware-aware conditional execution of deep neural networks with early-exit. 2022.
+\bibitem{panayotov2015librispeech} V. Panayotov, G. Chen, D. Povey, S. Khudanpur. LibriSpeech: An ASR corpus based on public domain audio books. In \emph{ICASSP}, 2015.
+\end{thebibliography}
+\normalsize
+
+\appendix
+\section{Reproducibility and build record}
+\label{app:repro}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{9.8cm}}
+\toprule
+Board & Arduino Nano 33 BLE Sense Rev 1 (nRF52840-QIAA, LSM9DS1 IMU confirmed by the \texttt{Arduino\_LSM9DS1} 1.1.1 driver); bootloader SAM-BA extended 2.0; build limits 983,040 B flash, 262,144 B RAM\\
+Core / IDE & Arduino Mbed OS Nano Boards 4.6.0; Arduino IDE 2.3.x \textbf{[exact version]}\\
+B1 runtime & \texttt{Chirale\_TensorFlowLite} (\texttt{B1\_USE\_TFLM 1}); arena 3,072 B (2,500 used); stack 32,768 B (peak 1,488 B); float32 SGD+momentum for trainable layers\\
+B3 runtime & \texttt{Harvard\_TinyMLx} 1.2.4-Alpha (\texttt{B3\_TFLM\_NEW\_API 0}), micro\_speech front end (30/20 ms, 40 channels, PCAN and noise reduction on); ArduinoBLE for the BLE build; reference kernels (CMSIS-NN dispatch not profiled)\\
+B3 operating point & gate $-35$ dBFS, wake threshold 0.5 on 1 hop, refractory 1.5 s, command window ending 1.0 s after wake (4 hops), confidence $\ge$ 0.8 (\texttt{b3\_config.h})\\
+Quantisation & full-integer INT8, input scale/zero point B3 0.101961 / $-128$; B1 300 and B3 500 calibration samples; B3 last dense layer re-quantised to one scale\\
+Host & Colab, TensorFlow 2.22, Keras 3.15, TF-MOT 0.8.1 (QAT), seeds fixed per run; B1 seed 0\\
+Host link & \texttt{b1\_host.py} writes in 64-byte chunks (teach frames 1,922 B, test frames 385 B) to avoid USB CDC overruns; \texttt{sim2d.py} for B3 over serial or BLE NUS\\
+Code and logs & \repo: notebooks, scripts, models (\texttt{.tflite}, \texttt{.h}), golden vectors, raw device logs, and \texttt{PROGRESS.md} with the week-by-week lineage\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Toolchain problems found on the device}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\toprule
+Symptom & Cause & Fix and check\\
+\midrule
+B1: \texttt{Didn't find op EXPAND\_DIMS}, \texttt{AllocateTensors FAILED} & Conv1D exports as \texttt{EXPAND\_DIMS+CONV\_2D+RESHAPE}; old TFLM lacks the kernel & Same network as Conv2D($k{\times}1$) / constant \texttt{RESHAPE}; outputs identical on 40/40\\
+B3: \texttt{Type INT32 not supported}, node \texttt{STRIDED\_SLICE} & Dynamic-batch \texttt{Flatten} adds \texttt{SHAPE/STRIDED\_SLICE/PACK} & One fixed \texttt{RESHAPE}; identical on 100/100\\
+Memory planner: tensor with invalid lifetime & Orphan tensors left by the rewrite & Pruned and re-indexed\\
+B3 model array not \texttt{const} & Model copied into SRAM (86 KB) & \texttt{alignas(16) const}\\
+Spot-check replies shifted by 4 & Host read startup report lines as answers & Parser skips non-numeric lines\\
+B1 \texttt{E teach frame timeout} & Single large USB write overruns CDC buffer & 64-byte chunked writes\\
+B3 self-test cmd diff 51 & Per-channel dense scales read as one & Last layer re-quantised to one scale\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

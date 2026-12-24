@@ -1,0 +1,17 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+ops wake ['AVERAGE_POOL_2D', 'CONV_2D', 'DEPTHWISE_CONV_2D', 'FULLY_CONNECTED', 'SOFTMAX'] | cmd ['ADD', 'AVERAGE_POOL_2D', 'CONV_2D', 'FULLY_CONNECTED', 'RESHAPE', 'SOFTMAX'] | FC weight scales: wake 1 new cmd 1 cmd v2 1
+streams ready 5s
+OPERATING POINT {'gate': -35.0, 'thr_w': 0.5, 'consec': 1, 'refr': 1.5, 'D': 1.0, 'thr_c': 0.8} | best validation correct with <= 2 false: 20
+  val: 20/60 correct, 2 false, wakes 49 ok / 77 false, duty 20.4 % (ESTIMATE)
+  test: 15/50 correct, 2 false, wakes 46 ok / 174 false, duty 20.0 % (ESTIMATE)
+  variant gate off: val 19/2 wakes 49/89 duty 23% | test 16/2 wakes 47/204 duty 23%
+  variant gate -45: val 19/2 wakes 48/88 duty 21% | test 16/2 wakes 47/200 duty 22%
+  variant thr 0.7: val 21/3 wakes 49/77 duty 20% | test 17/7 wakes 46/174 duty 20%
+  variant thr 0.9: val 13/2 wakes 49/77 duty 20% | test 13/1 wakes 46/174 duty 20%
+  test at the unchanged v2 setting (0.7): 20 / 9
+clean: acc 93.64 macro-F1 0.9357 | at conf 0.8: command words sent correctly 81.6 %, wrongly 0.5 %; other sounds sent 0.54 %
+   recall {'silence': 99.8, 'unknown': 94.1, 'marvin': 94.4, 'left': 94.2, 'right': 93.2, 'up': 91.1, 'down': 89.7, 'go': 81.8, 'stop': 97.8, 'on': 91.2, 'off': 91.8}
+noisy: acc 74.88 macro-F1 0.7456 | at conf 0.8: command words sent correctly 44.4 %, wrongly 1.1 %; other sounds sent 1.21 %
+   recall {'silence': 89.1, 'unknown': 80.1, 'marvin': 87.7, 'left': 67.7, 'right': 72.5, 'up': 59.8, 'down': 75.4, 'go': 59.0, 'stop': 76.6, 'on': 73.5, 'off': 56.2}
+PACKAGED 108256 B command, 8656 B wake | 13s
+['EXPECTED_RESULTS.md', 'MODEL_CARD.json', 'README.md', 'b3_cascade', 'host'] ['b3_serial_logger.py', 'sim2d.py', 'sim2d_README.md']
